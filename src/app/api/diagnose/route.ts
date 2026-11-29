@@ -250,20 +250,7 @@ export async function POST(request: Request) {
       },
     };
 
-    if (searchRes.verifiedChemicals.length > 0) {
-      const matchedChem = searchRes.verifiedChemicals[0];
-      chemRec = {
-        isActionable: true,
-        activeIngredient: matchedChem.activeIngredient,
-        formulation: matchedChem.formulation,
-        brands: matchedChem.commonBrands,
-        dosagePerLiterWater: matchedChem.dosagePerLiterWater,
-        dosagePerAcre: matchedChem.dosagePerAcre,
-        dilutionWaterLiters: matchedChem.dilutionWaterLitresPerAcre,
-        waitingPeriodDaysPHI: matchedChem.waitingPeriodDaysPHI,
-        safetyPrecautions: matchedChem.safetyPrecautions,
-      };
-    } else if (topRecord?.verifiedChemicalId) {
+    if (topRecord?.verifiedChemicalId) {
       const chem = VERIFIED_PESTICIDES.find((p) => p.id === topRecord.verifiedChemicalId);
       if (chem) {
         chemRec = {
@@ -278,6 +265,19 @@ export async function POST(request: Request) {
           safetyPrecautions: chem.safetyPrecautions,
         };
       }
+    } else if (searchRes.verifiedChemicals.length > 0) {
+      const matchedChem = searchRes.verifiedChemicals[0];
+      chemRec = {
+        isActionable: true,
+        activeIngredient: matchedChem.activeIngredient,
+        formulation: matchedChem.formulation,
+        brands: matchedChem.commonBrands,
+        dosagePerLiterWater: matchedChem.dosagePerLiterWater,
+        dosagePerAcre: matchedChem.dosagePerAcre,
+        dilutionWaterLiters: matchedChem.dilutionWaterLitresPerAcre,
+        waitingPeriodDaysPHI: matchedChem.waitingPeriodDaysPHI,
+        safetyPrecautions: matchedChem.safetyPrecautions,
+      };
     }
 
     // 5. Default IPM Guidance
