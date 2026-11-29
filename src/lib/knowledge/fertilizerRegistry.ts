@@ -1,4 +1,4 @@
-import { FertilizerCropSchedule, SourceCitation } from "./types";
+import type { FertilizerCropSchedule, SourceCitation } from "./types.ts";
 
 /**
  * Standard PJTAU Telangana Vyavasaayam Diksoochi 2019-2020 & Package of Practices

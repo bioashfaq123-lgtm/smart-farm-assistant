@@ -49,9 +49,9 @@ async function runAudit() {
   assert(invalidPestCheck.isVerified === false, "Off-label/Banned molecule correctly rejected");
 
   // 4. Fertilizer Calculator & PJTAU NPK Schedules
-  assert(VERIFIED_FERTILIZER_SCHEDULES.length >= 4, "Fertilizer schedules available for key Telangana crops");
-  const fertCalc = computeSourceGroundedFertilizer("Paddy", 4.5, "Urea + DAP + MOP");
-  assert(fertCalc !== null && fertCalc.bagsUrea > 0, `Fertilizer calculated: ${fertCalc?.bagsUrea} bags Urea for 4.5 acres`);
+  assert(Object.keys(VERIFIED_FERTILIZER_SCHEDULES).length >= 4, "Fertilizer schedules available for key Telangana crops");
+  const fertCalc = computeSourceGroundedFertilizer({ crop: "Paddy", area: 4.5, unit: "acre" });
+  assert(fertCalc !== null && fertCalc.commercialProducts.ureaBags45kg > 0, `Fertilizer calculated: ${fertCalc?.commercialProducts.ureaBags45kg} bags Urea for 4.5 acres`);
 
   // 5. APMC Mandi Market & ₹500 Fine Rice Bonus
   assert(ALL_TELANGANA_MANDI_PRICES.length >= 8, `Mandi prices loaded (${ALL_TELANGANA_MANDI_PRICES.length} commodities)`);

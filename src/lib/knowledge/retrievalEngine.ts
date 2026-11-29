@@ -1,16 +1,16 @@
-import { AGRICULTURAL_KNOWLEDGE_STORE } from "./knowledgeStore";
-import { VERIFIED_PESTICIDES, validateChemicalRecommendation } from "./pesticideRegistry";
+import { AGRICULTURAL_KNOWLEDGE_STORE } from "./knowledgeStore.ts";
+import { VERIFIED_PESTICIDES, validateChemicalRecommendation } from "./pesticideRegistry.ts";
 import {
   computeSourceGroundedFertilizer,
   VERIFIED_FERTILIZER_SCHEDULES,
-  DetailedFertilizerReport,
-} from "./fertilizerRegistry";
-import {
+  type DetailedFertilizerReport,
+} from "./fertilizerRegistry.ts";
+import type {
   KnowledgeRecord,
   KnowledgeSearchFilter,
   KnowledgeSearchResult,
   PesticideLabel,
-} from "./types";
+} from "./types.ts";
 
 /**
  * Transliteration & Synonym Lexicon
@@ -24,18 +24,34 @@ const TRANSLITERATION_MAP: Record<string, string[]> = {
   redgram: ["కంది", "tur", "pigeonpea", "kandi"],
   groundnut: ["వేరుశెనగ", "verusenaga", "peanut"],
   turmeric: ["పసుపు", "pasupu", "haldi"],
+  tomato: ["టమాటా", "tamata", "tamatar", "tomato"],
   blast: ["అగ్గితెగులు", "aggi thegulu", "neck blast", "pyricularia"],
-  "stem borer": ["కాండం తొలిచే పురుగు", "kandam tholuche", "dead heart", "white ear"],
+  "stem borer": ["కాండం తొలిచే పురుగు", "kandam tholuche", "dead heart", "white ear", "పింక్ బోరర్"],
   bph: ["సుడిదోమ", "sudi doma", "brown planthopper", "hopper burn"],
   "leaf folder": ["ఆకుచుట్టు పురుగు", "aakuchuttu", "leaf roller"],
   "pink bollworm": ["గులాబీ రంగు పురుగు", "gulabi rangu purugu", "rosette flower"],
-  "fall armyworm": ["కత్తెర పురుగు", "kathera purugu", "spodoptera"],
+  "fall armyworm": ["కత్తెర పురుగు", "kathera purugu", "spodoptera", "faw"],
   thrips: ["తామర పురుగులు", "thamara purugulu", "పైముడత", "leaf curl"],
   mites: ["నల్లి", "nalli", "కిందిముడత", "yellow mites"],
+  blight: ["ఆకు ఎండు తెగులు", "blight", "leaf blight", "turcicum", "maydis", "sheath blight", "పొడ తెగులు", "బండెడ్ బ్లైట్", "ఎండి తెగులు"],
+  "leaf blight": ["ఆకు ఎండు తెగులు", "turcicum", "maydis", "leaf blight", "బోటు ఆకారపు మచ్చలు"],
+  wilt: ["ఎండు తెగులు", "fusarium", "వడలు తెగులు", "drooping", "wilting"],
+  tikka: ["తిక్క ఆకు మచ్చ తెగులు", "tikka", "cercospora", "leaf spot"],
+  "leaf spot": ["ఆకు మచ్చ తెగులు", "leaf spot", "colletotrichum", "alternaria", "మచ్చ తెగులు"],
+  "early blight": ["ముందస్తు ఆకు మచ్చ తెగులు", "early blight", "alternaria solani", "target board"],
+  "late blight": ["ఆలస్యపు ఆకు ఎండు తెగులు", "late blight", "phytophthora"],
+  "collar rot": ["మొదలు కుళ్ళు తెగులు", "collar rot", "aspergillus", "seedling blight"],
+  "stem rot": ["కాండం కుళ్ళు తెగులు", "stem rot", "sclerotium"],
+  "rhizome rot": ["దుంప కుళ్ళు తెగులు", "rhizome rot", "pythium", "damping off"],
+  "fruit rot": ["కాయ కుళ్ళు", "fruit rot", "anthracnose"],
+  "leaf curl": ["ఆకు ముడత", "leaf curl", "tolcv", "whitefly vector", "ముడత వైరస్"],
+  "pod borer": ["శనగపచ్చ పురుగు", "pod borer", "helicoverpa", "మారుక", "maruca"],
+  "fruit borer": ["కాయ తొలుచు పురుగు", "fruit borer", "helicoverpa armigera"],
+  "sterility mosaic": ["బంజీ తెగులు", "sterility mosaic", "smd", "aceria cajani"],
   urea: ["యూరియా", "nitrogen", "నత్రజని"],
   dap: ["డిఎపి", "భాస్వరం", "phosphorus", "immobile"],
   potash: ["పొటాష్", "mop", "k2o"],
-  zinc: ["జింక్", "ఖైరా తెగులు", "khaira", "zinc sulphate"],
+  zinc: ["జింక్", "ఖైరా తెగులు", "khaira", "zinc sulphate", "తెల్ల మొవ్వు", "white bud"],
   weeds: ["కలుపు", "kalupu", "pretilachlor", "nominee gold", "herbicide"],
   drone: ["డ్రోన్", "drone spraying", "kisan drone", "ulv"],
   trichoderma: ["ట్రైకోడెర్మా", "trichoderma viride", "trichoderma harzianum", "bio-fungicide", "జీవ శిలీంద్ర"],
@@ -103,12 +119,20 @@ export function searchKnowledgeBase(filter: KnowledgeSearchFilter): KnowledgeSea
     }
 
     // Token & synonym matching
+    const genericCropTerms = [
+      "paddy", "cotton", "chilli", "maize", "redgram", "groundnut", "turmeric", "tomato",
+      "వరి", "పత్తి", "మిరప", "మొక్కజొన్న", "కంది", "వేరుశెనగ", "పసుపు", "టమాటా",
+      "rice", "corn", "makka", "mokkajonna"
+    ];
     expandedTokens.forEach((token) => {
       if (!token) return;
-      if (recTitle.includes(token)) score += 15;
-      if (recKeywords.some((k) => k.includes(token))) score += 12;
-      if (recEnglish.includes(token)) score += 6;
-      if (recTelugu.includes(token)) score += 6;
+      const isCropToken = genericCropTerms.includes(token);
+      // When targetCrop is set, discount generic crop name tokens so symptom and disease words decide the match
+      const multiplier = isCropToken && targetCrop && targetCrop !== "all" && targetCrop !== "general" ? 0.2 : 1.0;
+      if (recTitle.includes(token)) score += Math.round(15 * multiplier);
+      if (recKeywords.some((k) => k.includes(token))) score += Math.round(12 * multiplier);
+      if (recEnglish.includes(token)) score += Math.round(6 * multiplier);
+      if (recTelugu.includes(token)) score += Math.round(6 * multiplier);
     });
 
     // Source priority weighting (CIBRC Statutory > PJTAU Recent Magazine > Diksoochi Baseline)

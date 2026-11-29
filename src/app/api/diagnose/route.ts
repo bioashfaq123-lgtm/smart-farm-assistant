@@ -91,19 +91,54 @@ export interface PlantDoctorResponse {
 /**
  * Classifies etiology based on matched keywords and agronomic evidence
  */
-function classifyEtiology(text: string): { type: EtiologyType; labelEn: string; labelTe: string } {
+function classifyEtiology(
+  text: string,
+  category?: KnowledgeRecord["category"]
+): { type: EtiologyType; labelEn: string; labelTe: string } {
   const t = text.toLowerCase();
 
-  if (t.includes("blb") || t.includes("bacterial") || t.includes("xanthomonas") || t.includes("బాక్టీరియా")) {
-    return { type: "bacterial", labelEn: "Bacterial Disease", labelTe: "బాక్టీరియా తెగులు" };
-  }
-  if (t.includes("virus") || t.includes("mosaic") || t.includes("వైరస్") || t.includes("తుంగ్రో")) {
-    return { type: "viral", labelEn: "Viral Disease", labelTe: "వైరస్ తెగులు" };
-  }
-  if (t.includes("zinc") || t.includes("khaira") || t.includes("జింక్") || t.includes("deficiency") || t.includes("పోషక లోపం")) {
+  if (
+    category === "soil_nutrients" ||
+    category === "fertilizer_recommendation" ||
+    t.includes("zinc") ||
+    t.includes("khaira") ||
+    t.includes("జింక్") ||
+    t.includes("deficiency") ||
+    t.includes("పోషక లోపం") ||
+    t.includes("white bud") ||
+    t.includes("తెల్ల మొవ్వు")
+  ) {
     return { type: "nutrient_deficiency", labelEn: "Nutrient Deficiency", labelTe: "పోషక లోపం" };
   }
-  if (t.includes("borer") || t.includes("bollworm") || t.includes("thrips") || t.includes("mite") || t.includes("hopper") || t.includes("పురుగు") || t.includes("దోమ") || t.includes("నల్లి")) {
+  if (t.includes("blb") || t.includes("bacterial") || t.includes("xanthomonas") || t.includes("బాక్టీరియా") || t.includes("black arm")) {
+    return { type: "bacterial", labelEn: "Bacterial Disease", labelTe: "బాక్టీరియా తెగులు" };
+  }
+  if (
+    t.includes("virus") ||
+    t.includes("mosaic") ||
+    t.includes("వైరస్") ||
+    t.includes("తుంగ్రో") ||
+    t.includes("tolcv") ||
+    t.includes("smd") ||
+    t.includes("బంజీ") ||
+    t.includes("curl virus") ||
+    t.includes("ముడత వైరస్")
+  ) {
+    return { type: "viral", labelEn: "Viral Disease", labelTe: "వైరస్ తెగులు" };
+  }
+  if (
+    category === "insect_pests" ||
+    t.includes("borer") ||
+    t.includes("bollworm") ||
+    t.includes("thrips") ||
+    t.includes("mite") ||
+    t.includes("hopper") ||
+    t.includes("పురుగు") ||
+    t.includes("దోమ") ||
+    t.includes("నల్లి") ||
+    t.includes("armyworm") ||
+    t.includes("కత్తెర")
+  ) {
     return { type: "insect", labelEn: "Insect Pest Infestation", labelTe: "కీటక పురుగు ఉధృతి" };
   }
   if (t.includes("water stress") || t.includes("drought") || t.includes("ఎద్దడి") || t.includes("నీటి ముంపు")) {
@@ -113,7 +148,7 @@ function classifyEtiology(text: string): { type: EtiologyType; labelEn: string; 
     return { type: "abiotic_disorder", labelEn: "Abiotic Soil Disorder", labelTe: "భౌతిక / చౌడు నేల సమస్య" };
   }
 
-  // Default to fungal (most common in Telangana field crops like Blast, Sheath Blight, Tikka)
+  // Default to fungal (most common in Telangana field crops like Blast, Sheath Blight, Tikka, Leaf Blight)
   return { type: "fungal", labelEn: "Fungal Disease", labelTe: "శిలీంధ్ర తెగులు (Fungal)" };
 }
 
@@ -201,7 +236,10 @@ export async function POST(request: Request) {
     const topRecord: KnowledgeRecord | undefined = searchRes.records[0];
 
     // 3. Classify Etiology
-    const etiology = classifyEtiology(`${fullQuery} ${topRecord?.title || ""} ${topRecord?.originalTeluguText || ""}`);
+    const etiology = classifyEtiology(
+      `${fullQuery} ${topRecord?.title || ""}`,
+      topRecord?.category
+    );
 
     // 4. Chemical Verification Gate (Against CIBRC & PJTAU Approved Registry)
     let chemRec: PlantDoctorResponse["chemicalRecommendation"] = {

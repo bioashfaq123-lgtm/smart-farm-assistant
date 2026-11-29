@@ -1,4 +1,4 @@
-import { KnowledgeRecord } from "./types";
+import type { KnowledgeRecord } from "./types.ts";
 
 /**
  * Curated Centralized Agricultural Knowledge Base for Telangana & PJTAU Publications.
@@ -357,6 +357,154 @@ export const AGRICULTURAL_KNOWLEDGE_STORE: KnowledgeRecord[] = [
     dosageConfidence: "high_verified",
     verifiedChemicalId: "coragen_18_5_sc",
   },
+  {
+    id: "rec_pest_maize_stem_borer",
+    title: "మొక్కజొన్నలో కాండం తొలిచే పురుగు మరియు పింక్ బోరర్ సమగ్ర నివారణ",
+    crop: "Maize",
+    category: "insect_pests",
+    originalTeluguText: `కాండం తొలిచే పురుగు (Chilo partellus) & పింక్ బోరర్ (Sesamia inferens): విత్తిన 15-30 రోజుల దశలో పురుగు లార్వాలు సుడులలోకి ప్రవేశించి పత్రహరితాన్ని తింటాయి. ఆకులు విచ్చుకున్నప్పుడు వరుసగా గుండుసూది రంధ్రాలు (Shot holes) కనిపిస్తాయి. మధ్య మొవ్వు ఎండిపోయి మొవ్వు చనిపోతుంది (Dead Heart). ఈ మొవ్వును లాగితే కుళ్ళిన వాసనతో తేలికగా బయటకు వస్తుంది.
+నివారణ:
+1. విత్తిన 15 రోజులకు ఎకరానికి 40,000 ట్రైకోగ్రామా కిలోనిస్ (Trichogramma chilonis) గుడ్ల కార్డులను అమర్చాలి.
+2. లక్షణాలు కనిపించగానే కార్బోఫ్యూరాన్ 3G గుళికలు ఎకరానికి 3 కిలోలు లేదా క్లోరాంట్రానిలిప్రోల్ 18.5% SC (కొరాజెన్) @ 0.3 మి.లీ లీటరు నీటికి కలిపి సుడులలో పడేలా పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `మొక్కజొన్న కాండం తొలిచే పురుగు: ఆకులపై వరుస రంధ్రాలు, సుడుల్లో మొవ్వు కుళ్ళు (డెడ్ హార్ట్). కార్బోఫ్యూరాన్ గుళికలు లేదా క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ/లీ సుడులలో పిచికారీ చేయాలి.`,
+    englishText: `Maize Stem Borer (Chilo partellus) & Pink Borer (Sesamia inferens): Caterpillars bore into central leaf whorls at early vegetative stage (15–30 DAS), causing characteristic pin/shot holes in expanded leaves and central whorl drying (Dead Heart) which emits foul odor when pulled out. Management: Biological: Release Trichogramma chilonis egg parasitoids @ 40,000/acre at 15 DAS. Chemical: Apply Carbofuran 3G granules @ 3 kg/acre or spray Chlorantraniliprole 18.5% SC @ 0.3 mL/L directed into leaf whorls.`,
+    keywords: ["maize stem borer", "pink borer", "కాండం తొలిచే పురుగు", "పింక్ బోరర్", "chilo partellus", "dead hearts", "shot holes", "మొవ్వు కుళ్ళు", "carbofuran", "coragen"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 80,
+      printedPage: 47,
+      sectionHeader: "మొక్కజొన్నలో కాండం తొలిచే పురుగు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "coragen_18_5_sc",
+    ipm: {
+      cultural: ["Avoid staggering maize sowing in the block", "Destroy stubbles and thick stalks after harvest"],
+      mechanical: ["Install light traps to monitor adult moth activity"],
+      biological: ["Release Trichogramma chilonis egg parasitoids @ 40,000 per acre at 15 DAS"],
+    },
+  },
+  {
+    id: "rec_pest_redgram_helicoverpa",
+    title: "కందిలో శనగపచ్చ పురుగు (Helicoverpa Pod Borer) సమగ్ర నివారణ",
+    crop: "Redgram",
+    category: "insect_pests",
+    originalTeluguText: `శనగపచ్చ పురుగు (Helicoverpa armigera): కంది పూత మరియు కాయ దశలలో తీవ్ర నష్టం కలిగిస్తుంది. లార్వాలు మొగ్గలు, పూతను తినివేస్తాయి. అభివృద్ధి చెందుతున్న కాయలకు గుండ్రని రంధ్రాలు చేసి, శరీర ముందు భాగాన్ని కాయ లోపలికి చొప్పించి లోపలి గింజలను పూర్తిగా తినేస్తాయి.
+నివారణ:
+1. ఎకరానికి 4-5 లింగాకర్షక బుట్టలు (Pheromone traps) అమర్చి రెక్కల పురుగుల ఉధృతిని గమనించాలి.
+2. వేప గింజల కషాయం (NSKE 5%) లేదా వేప నూనె 10,000 ppm @ 2.0 మి.లీ లీటరు నీటికి మొగ్గ దశలో పిచికారీ చేయాలి.
+3. రసాయన మందు: పురుగు ఉధృతి గమనించిన వెంటనే క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ లేదా ఎమామెక్టిన్ బెంజోయేట్ 5% SG @ 0.4 గ్రాములు లేదా ఫ్లూబెండియమైడ్ 39.35% SC @ 0.2 మి.లీ లీటరు నీటికి కలిపి పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `కంది శనగపచ్చ పురుగు: పూత, కాయలకు గుండ్రని రంధ్రాలు చేసి గింజలు తినడం. లింగాకర్షక బుట్టలు 4-5/ఎకరం. వేప నూనె 2 మి.లీ/లీ. రసాయనం: క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ/లీ లేదా ఎమామెక్టిన్ బెంజోయేట్ @ 0.4 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Redgram Helicoverpa Pod Borer (Helicoverpa armigera): Key pest during flowering and pod development. Larvae bore circular holes into young and mature pods, thrusting their anterior head inside to consume developing seeds while the rest of the body remains outside. Management: Install 4–5 pheromone traps per acre; spray Neem Seed Kernel Extract (5% NSKE) at flower initiation. Chemical: Chlorantraniliprole 18.5% SC @ 0.3 mL/L OR Emamectin Benzoate 5% SG @ 0.4 g/L in 200 L water per acre.`,
+    keywords: ["helicoverpa", "pod borer", "శనగపచ్చ పురుగు", "కంది కాయ తొలిచే పురుగు", "కంది పురుగు", "helicoverpa armigera", "coragen", "emamectin", "redgram pest"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 88,
+      printedPage: 55,
+      sectionHeader: "కందిలో శనగపచ్చ పురుగు సమగ్ర యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "coragen_18_5_sc",
+    ipm: {
+      cultural: ["Plant sorghum or maize border rows to foster predatory birds", "Erect bird perches (T-shaped) @ 20/acre"],
+      mechanical: ["Install 4–5 pheromone traps/acre", "Shake plants in early morning over polythene sheets to dislodge larvae"],
+      biological: ["Spray HNPV 200 LE/acre in the evening hours", "Spray 5% NSKE at flower bud stage"],
+    },
+  },
+  {
+    id: "rec_pest_redgram_maruca",
+    title: "కందిలో మారుక మచ్చల పురుగు (Maruca Spotted Pod Borer) యాజమాన్యం",
+    crop: "Redgram",
+    category: "insect_pests",
+    originalTeluguText: `మారుక మచ్చల పురుగు (Maruca vitrata): లార్వాలు ఆకులు, పూత మొగ్గలు మరియు లేత కాయలను దారాలతో గూడుగా అల్లి (Webbing), ఆ గూడు లోపల దాగి ఉండి మొగ్గలను, పూతను, కాయలను కొరికి తింటాయి. తెల్లవారుజామున మరియు రాత్రి వేళల్లో మాత్రమే బయటకు వస్తాయి.
+నివారణ:
+1. పూత ప్రారంభంలో వేపనూనె (10,000 ppm) @ 2.0 మి.లీ లీటరు నీటికి పిచికారీ చేయాలి.
+2. గూడు కట్టడం ప్రారంభమైన వెంటనే: క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ లేదా నోవాల్యూరాన్ 10% EC @ 1.0 మి.లీ లేదా థయోడికార్బ్ 75% WP @ 1.5 గ్రాములు లీటరు నీటికి కలిపి అధిక పీడనంతో పూత పూర్తిగా తడిచేలా ఉదయాన్నే పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `కంది మారుక పురుగు: పూత, కాయలను గూడుగా అల్లి లోపల దాగి తినడం. ఉదయం వేళల్లో క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ/లీ లేదా నోవాల్యూరాన్ @ 1 మి.లీ/లీ పూత తడిచేలా పిచికారీ చేయాలి.`,
+    englishText: `Redgram Spotted Pod Borer (Maruca vitrata): Caterpillars web together leaves, flower buds, and tender pods with fine silk, feeding inside the protected webbing and boring into pods. Management: Spray early in morning before sun heat tightens webs. High-volume spray with Chlorantraniliprole 18.5% SC @ 0.3 mL/L OR Novaluron 10% EC @ 1.0 mL/L with 200 L water per acre.`,
+    keywords: ["maruca", "spotted pod borer", "మారుక పురుగు", "కంది మారుక", "webbing", "maruca vitrata", "redgram pod borer"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 90,
+      printedPage: 57,
+      sectionHeader: "కందిలో మారుక పురుగు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "coragen_18_5_sc",
+  },
+  {
+    id: "rec_pest_groundnut_spodoptera",
+    title: "వేరుశెనగలో లద్దె పురుగు (Spodoptera litura) సమగ్ర నివారణ",
+    crop: "Groundnut",
+    category: "insect_pests",
+    originalTeluguText: `పొగాకు లద్దె పురుగు (Spodoptera litura): లార్వాలు గుంపులుగా చేరి ఆకులలోని పత్రహరితాన్ని గోకి తింటాయి. దీనివల్ల ఆకులు పలచబడి జల్లెడలా మారతాయి. పెద్ద లార్వాలు రాత్రి సమయాలలో ఆకులను పూర్తిగా తినేసి ఈనెలను మాత్రమే మిగులుస్తాయి.
+నివారణ:
+1. ఎకరానికి 4 లింగాకర్షక బుట్టలు పెట్టి మగ రెక్కల పురుగులను ఆకర్షించాలి.
+2. పొలంలో అక్కడక్కడ గమనించిన గుడ్ల సమూహాలు మరియు చిన్న లార్వాలు గల ఆకులను తుంచి నాశనం చేయాలి.
+3. రసాయన పిచికారీ: ఎమామెక్టిన్ బెంజోయేట్ 5% SG @ 0.4 గ్రాములు లేదా క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ లీటరు నీటికి కలిపి సాయంత్రం వేళల్లో పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `వేరుశెనగ లద్దె పురుగు: ఆకులను జల్లెడలా మార్చడం, ఆకులను పూర్తిగా తినడం. లింగాకర్షక బుట్టలు 4/ఎకరం. ఎమామెక్టిన్ బెంజోయేట్ @ 0.4 గ్రా/లీ లేదా క్లోరాంట్రానిలిప్రోల్ @ 0.3 మి.లీ/లీ సాయంత్రం పిచికారీ చేయాలి.`,
+    englishText: `Groundnut Tobacco Defoliator (Spodoptera litura): Gregarious early instar larvae scrape chlorophyll, skeletonizing leaves into papery white meshes. Grown caterpillars feed voraciously at night, defoliating plants completely leaving only midribs and stems. Management: Pheromone traps @ 4/acre. Poison baiting with Rice bran 10 kg + Jaggery 1 kg + Chlorpyriphos 1 L per acre. Foliar spray: Emamectin Benzoate 5% SG @ 0.4 g/L OR Chlorantraniliprole 18.5% SC @ 0.3 mL/L during late afternoon.`,
+    keywords: ["spodoptera", "groundnut defoliator", "లద్దె పురుగు", "వేరుశెనగ పురుగు", "spodoptera litura", "armyworm", "emamectin"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 96,
+      printedPage: 63,
+      sectionHeader: "వేరుశెనగలో లద్దె పురుగు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "emamectin_5_sg",
+  },
+  {
+    id: "rec_pest_tomato_fruit_borer",
+    title: "టమాటాలో కాయ తొలుచు పురుగు (Tomato Fruit Borer) సమగ్ర నివారణ",
+    crop: "Tomato",
+    category: "insect_pests",
+    originalTeluguText: `కాయ తొలుచు పురుగు (Helicoverpa armigera): టమాటా పూత మరియు కాయ దశలలో తీవ్ర నష్టం కలిగిస్తుంది. లార్వాలు ఆకులను, పూతను తింటాయి మరియు పచ్చి, పండిన కాయలకు గుండ్రని రంధ్రాలు చేసి లోపలికి తల చొప్పించి గుజ్జును తినివేస్తాయి. పురుగు ఆశించిన కాయలు కుళ్ళిపోయి మార్కెట్ కు పనికిరావు.
+నివారణ:
+1. ఆకర్షక పంటగా టమాటా పొలం చుట్టూ మరియు ప్రతి 16 వరుసల టమాటాకు 1 వరుస బంతి మొక్కలను (African Marigold) నాటాలి.
+2. ఎకరానికి 4-5 లింగాకర్షక బుట్టలను అమర్చాలి.
+3. రసాయన పిచికారీ: క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ లేదా ఎమామెక్టిన్ బెంజోయేట్ 5% SG @ 0.4 గ్రాములు లీటరు నీటికి కలిపి పిచికారీ చేయాలి. (కోతకు 3-5 రోజుల ముందు పిచికారీ ఆపాలి).`,
+    normalizedTeluguText: `టమాటా కాయ తొలుచు పురుగు: కాయలకు రంధ్రాలు చేసి గుజ్జు తినడం. బంతి ఆకర్షక పంట (1:16 వరుసలు). లింగాకర్షక బుట్టలు 5/ఎకరం. క్లోరాంట్రానిలిప్రోల్ 18.5% SC @ 0.3 మి.లీ/లీ లేదా ఎమామెక్టిన్ బెంజోయేట్ @ 0.4 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Tomato Fruit Borer (Helicoverpa armigera): Serious pest attacking flowers and fruits. Larvae bore circular holes into developing green and ripe tomatoes, consuming internal locular tissues and rendering fruits unmarketable. Management: Intercrop African Marigold as trap crop (1 line for every 16 lines of tomato). Install 4–5 pheromone traps/acre. Chemical spray: Chlorantraniliprole 18.5% SC @ 0.3 mL/L OR Emamectin Benzoate 5% SG @ 0.4 g/L in 200 L water per acre.`,
+    keywords: ["tomato fruit borer", "fruit borer", "కాయ తొలుచు పురుగు", "టమాటా పురుగు", "helicoverpa armigera", "coragen", "emamectin"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 124,
+      printedPage: 97,
+      sectionHeader: "టమాటాలో కాయ తొలుచు పురుగు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "coragen_18_5_sc",
+  },
 
   // ==========================================
   // 6. PLANT DISEASES & PATHOLOGY
@@ -468,6 +616,376 @@ export const AGRICULTURAL_KNOWLEDGE_STORE: KnowledgeRecord[] = [
     },
     qualityStatus: "verified_agricultural_record",
     lastReviewDate: "2026-11-20",
+    dosageConfidence: "high_verified",
+  },
+  {
+    id: "rec_dis_maize_turcicum_blight",
+    title: "మొక్కజొన్నలో టర్సికమ్ ఆకు ఎండు తెగులు (Turcicum & Maydis Leaf Blight) సమగ్ర నివారణ",
+    crop: "Maize",
+    category: "plant_diseases",
+    originalTeluguText: `టర్సికమ్ మరియు మేడిస్ ఆకు ఎండు తెగులు (Exserohilum turcicum / Bipolaris maydis): తెలంగాణలో మొక్కజొన్నలో అత్యంత తీవ్రమైన శిలీంధ్ర తెగులు.
+లక్షణాలు: మొదట దిగువ ఆకులపై పొడవైన బోటు ఆకారంలో (Spindle / Boat shaped) బూడిద లేదా గోధుమ రంగు మచ్చలు ఏర్పడతాయి. తెగులు ఉధృతి పెరిగే కొద్దీ మచ్చలు ఒకదానితో ఒకటి కలిసిపోయి పై ఆకులకు విస్తరించి ఆకులు పూర్తిగా ఎండిపోయి అగ్నితో కాల్చినట్లుగా కనిపిస్తాయి. దీనివల్ల కంకి పరిమాణం తగ్గి గింజ సరిగ్గా పాలుపోయదు.
+అనుకూల వాతావరణం: చల్లని ఉష్ణోగ్రతలు (18-25°C), అధిక తేమ (>90%), మంచు ఎక్కువగా కురవడం.
+నివారణ చర్యలు:
+1. పంట మార్పిడి పాటించాలి; తెగులు సోకిన పంట అవశేషాలను నాశనం చేయాలి.
+2. లక్షణాలు కనిపించిన వెంటనే: మాంకోజెబ్ 75% WP (డైథేన్ M-45) @ 2.5 గ్రాములు లీటరు నీటికి లేదా అజోక్సిస్ట్రోబిన్ 18.2% + డైఫెనోకోనజోల్ 11.4% SC (కస్టోడియా / అమిస్టార్ టాప్) @ 1.0 మి.లీ లీటరు నీటికి లేదా ప్రొపికోనజోల్ 25% EC (టిల్ట్) @ 1.0 మి.లీ లీటరు నీటికి కలిపి 10-15 రోజుల వ్యవధిలో రెండుసార్లు పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `మొక్కజొన్న టర్సికమ్ ఆకు ఎండు తెగులు: ఆకులపై పొడవైన బోటు ఆకారపు బూడిద మచ్చలు, ఆకులు ఎండిపోవడం. చల్లని మంచు వాతావరణంలో తీవ్రత. మందు: మాంకోజెబ్ 75% WP @ 2.5 గ్రా/లీ లేదా కస్టోడియా (అజోక్సిస్ట్రోబిన్ + డైఫెనోకోనజోల్) @ 1 మి.లీ/లీ లేదా ప్రొపికోనజోల్ @ 1 మి.లీ/లీ పిచికారీ చేయాలి.`,
+    englishText: `Maize Turcicum Leaf Blight (Exserohilum turcicum) and Maydis Leaf Blight (Bipolaris maydis): High-impact fungal foliar disease in Telangana rabi and kharif maize.
+Symptoms: Characteristic long elliptical, spindle or boat-shaped greyish-green to tan lesions (2.5–15 cm long) initially appearing on lower leaves. Lesions coalesce rapidly under humid overcast skies, giving the entire foliage a scorched/burnt appearance and severely reducing grain filling in cobs.
+Management:
+1. Field sanitation: Collect and burn diseased plant debris; avoid excessive vegetative density and high nitrogen doses.
+2. Chemical Foliar Spray: Mancozeb 75% WP (Dithane M-45) @ 2.5 g/L (500 g/acre in 200 L water) OR Azoxystrobin 18.2% + Difenoconazole 11.4% SC (Custodia) @ 1.0 mL/L (200 mL/acre) OR Propiconazole 25% EC (Tilt) @ 1.0 mL/L at the first appearance of boat-shaped lesions. Repeat after 12–15 days if cloudy humid weather persists.`,
+    keywords: [
+      "maize leaf blight",
+      "turcicum leaf blight",
+      "leaf blight",
+      "ఆకు ఎండు తెగులు",
+      "టర్సికమ్",
+      "maydis",
+      "మొక్కజొన్న తెగులు",
+      "blight",
+      "exserohilum turcicum",
+      "బోటు ఆకారపు మచ్చలు",
+      "mancozeb",
+      "dithane",
+      "custodia",
+      "azoxystrobin",
+      "difenoconazole",
+      "propiconazole",
+      "tilt"
+    ],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 83,
+      printedPage: 50,
+      sectionHeader: "మొక్కజొన్నలో తెగుళ్ళ యాజమాన్యం — ఆకు ఎండు తెగులు",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "mancozeb_75_wp",
+    ipm: {
+      cultural: ["Burn previous crop infected stubbles", "Maintain optimal row-to-row spacing (60 cm x 20 cm) for canopy aeration"],
+      mechanical: ["Strip severely infected lower 2 leaves at knee-high stage"],
+      biological: ["Seed treatment with Trichoderma viride @ 10 g/kg seed before sowing"],
+    },
+  },
+  {
+    id: "rec_dis_maize_banded_blight",
+    title: "మొక్కజొన్నలో బండెడ్ లీఫ్ మరియు షీత్ బ్లైట్ (Banded Leaf & Sheath Blight) నివారణ",
+    crop: "Maize",
+    category: "plant_diseases",
+    originalTeluguText: `బండెడ్ లీఫ్ మరియు షీత్ బ్లైట్ (Rhizoctonia solani f. sp. sasakii): మొక్కల దిగువ భాగంలోని ఆకుల తొడుగులపై మరియు కాండంపై పెద్ద మురికి-తెలుపు లేదా గడ్డి రంగు మచ్చలు ఏర్పడి, వాటి చుట్టూ ముదురు గోధుమ లేదా ఊదా రంగు చారల వలయాలు (Banded patches) కనిపిస్తాయి. తెగులు కంకెల వరకు పాకి కంకెల తొడుగులు కుళ్ళిపోతాయి.
+నివారణ:
+1. దిగువన తెగులు ఆశించిన 2-3 ఆకులను తొలగించాలి.
+2. లక్షణాలు గమనించగానే: హెక్సాకోనజోల్ 5% SC @ 2.0 మి.లీ లేదా ప్రొపికోనజోల్ 25% EC @ 1.0 మి.లీ లేదా వ్యాలిడామైసిన్ 3% L @ 2.0 మి.లీ లీటరు నీటికి కలిపి కాండం, ఆకుల తొడుగులు తడిచేలా పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `మొక్కజొన్న బండెడ్ షీత్ బ్లైట్: తొడుగులపై చారల పొడ మచ్చలు, కంకెల కుళ్ళు. మందు: హెక్సాకోనజోల్ 5% SC @ 2 మి.లీ/లీ లేదా ప్రొపికోనజోల్ @ 1 మి.లీ/లీ మొదళ్ళు, తొడుగులు తడిచేలా పిచికారీ చేయాలి.`,
+    englishText: `Maize Banded Leaf & Sheath Blight (Rhizoctonia solani f. sp. sasakii): Prominent water-soaked bleached patches surrounded by dark concentric purplish-brown bands appear on lower leaf sheaths, advancing upward to cobs and husks. Cob rotting causes severe yield losses. Management: Strip lower infected leaves. Spray Hexaconazole 5% SC @ 2.0 mL/L OR Propiconazole 25% EC @ 1.0 mL/L directed at stem and sheath bases.`,
+    keywords: ["banded blight", "banded leaf and sheath blight", "షీత్ బ్లైట్", "బండెడ్ బ్లైట్", "rhizoctonia solani", "మొక్కజొన్న పొడ తెగులు", "hexaconazole", "propiconazole"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 84,
+      printedPage: 51,
+      sectionHeader: "మొక్కజొన్నలో బండెడ్ షీత్ బ్లైట్ నివారణ",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "hexaconazole_5_sc",
+  },
+  {
+    id: "rec_dis_redgram_fusarium_wilt",
+    title: "కందిలో ఎండు తెగులు (Fusarium Wilt) సమగ్ర యాజమాన్యం",
+    crop: "Redgram",
+    category: "plant_diseases",
+    originalTeluguText: `ఎండు తెగులు (Fusarium udum): కందిలో పూత మరియు కాయ దశలలో మొక్కలు ఆకస్మికంగా వడలిపోయి, ఆకులు పసుపుబారి రాలిపోయి ఎండిపోతాయి. సాధారణంగా మొక్క యొక్క ఒక వైపు కొమ్మలు ముందుగా ఎండిపోవడం (Partial wilting) దీని ముఖ్య లక్షణం. కాండం చీల్చి చూస్తే లోపలి నాళాల వ్యవస్థ గోధుమ లేదా నలుపు రంగులోకి మారి ఉంటుంది.
+నివారణ:
+1. వేసవిలో లోతు దుక్కులు చేయాలి.
+2. పంట మార్పిడి: కంది తర్వాత జొన్న లేదా మొక్కజొన్నను 2-3 సంవత్సరాలు సాగు చేయాలి.
+3. విత్తనశుద్ధి: కిలో విత్తనానికి 10 గ్రాముల ట్రైకోడెర్మా విరిడే లేదా కార్బెండజిమ్ 12% + మాంకోజెబ్ 63% WP (సాఫ్) @ 2 గ్రాములు కలిపి విత్తనశుద్ధి చేయాలి.
+4. తెగులును తట్టుకునే రకాలను ఎంచుకోవాలి (WRG-65, PRG-176, ICPL-87119 / ఆశ).`,
+    normalizedTeluguText: `కంది ఎండు తెగులు: మొక్కలు వడలి ఎండిపోవడం, కాండం లోపల నల్లటి చారలు. వేసవి లోతు దుక్కులు, జొన్నతో పంట మార్పిడి. విత్తనశుద్ధి: ట్రైకోడెర్మా 10 గ్రా/కిలో లేదా సాఫ్ @ 2 గ్రా/కిలో. తట్టుకునే రకాలు: ఆశ (ICPL 87119), PRG-176.`,
+    englishText: `Redgram Fusarium Wilt (Fusarium udum): Devastating soil-borne fungal disease. Plants show sudden drooping, leaf yellowing, and flaccidity during flowering and pod development stages. Often starts on one side of the plant (partial wilting). Splitting the taproot and lower stem reveals characteristic dark purple-black vascular discoloration. Management: Deep summer ploughing; 3-year crop rotation with Sorghum or Maize; Seed treatment with Trichoderma viride @ 10 g/kg seed or Carbendazim 12% + Mancozeb 63% WP @ 2 g/kg; Cultivate wilt-tolerant varieties (ICPL 87119 / Asha, WRG 65, PRG 176).`,
+    keywords: ["redgram wilt", "fusarium wilt", "కంది ఎండు తెగులు", "ఎండు తెగులు", "fusarium udum", "vascular browning", "వడలు తెగులు", "trichoderma", "saaf"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 91,
+      printedPage: 58,
+      sectionHeader: "కందిలో ఎండు తెగులు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "carbendazim_12_mancozeb_63_wp",
+    ipm: {
+      cultural: ["Crop rotation with Sorghum or Maize for 2–3 seasons", "Avoid water stagnation in heavy black soils"],
+      biological: ["Seed treatment with Trichoderma viride @ 10 g/kg seed", "Incorporate 100 kg Neem cake per acre at final ploughing"],
+      mechanical: ["Uproot and burn wilt-affected standing plants to arrest mycelial spread"],
+    },
+  },
+  {
+    id: "rec_dis_redgram_sterility_mosaic",
+    title: "కందిలో స్టెరిలిటీ మొజాయిక్ / బంజీ తెగులు (Sterility Mosaic Disease) నివారణ",
+    crop: "Redgram",
+    category: "plant_diseases",
+    originalTeluguText: `స్టెరిలిటీ మొజాయిక్ / బంజీ తెగులు (SMD): ఇది పిజియన్‌పీ స్టెరిలిటీ మొజాయిక్ వైరస్ ద్వారా కలుగుతుంది. ఎసిరియా కజాని (Aceria cajani) అనే సూక్ష్మ ఎర్ర నల్లి ద్వారా ఒక మొక్క నుండి వేరొక మొక్కకు వ్యాపిస్తుంది.
+లక్షణాలు: మొక్కలు గిడసబారి గుబురుగా ఎదుగుతాయి. ఆకులపై లేత ఆకుపచ్చ మరియు ముదురు ఆకుపచ్చ మొజాయిక్ మచ్చలు ఏర్పడతాయి. మొక్కలకు పూత మరియు కాయలు అస్సలు రావు, చేను మొత్తం బంజీ చేనుగా మారిపోతుంది.
+నివారణ:
+1. ప్రారంభంలో తెగులు ఆశించిన మొక్కలను పీకి నాశనం చేయాలి.
+2. నల్లి వ్యాప్తిని అరికట్టడానికి: ఫెనాజాక్విన్ 10% EC @ 2.0 మి.లీ లేదా ప్రొపర్గైట్ 57% EC @ 2.5 మి.లీ లేదా నీటిలో కరిగే గంధకం 80% WP @ 3.0 గ్రాములు లీటరు నీటికి కలిపి పిచికారీ చేయాలి.
+3. తెగులును తట్టుకునే రకాలు (ICPL-87119 ఆశ, PRG-176) సాగు చేయాలి.`,
+    normalizedTeluguText: `కంది బంజీ తెగులు (స్టెరిలిటీ మొజాయిక్): మొక్కలు గుబురుగా మారి పూత, కాయ రాకపోవడం. నల్లి ద్వారా వ్యాప్తి. మందు: ఫెనాజాక్విన్ @ 2 మి.లీ/లీ లేదా గంధకం @ 3 గ్రా/లీ నల్లి నివారణకు పిచికారీ చేయాలి. రకాలు: ఆశ (ICPL 87119).`,
+    englishText: `Redgram Sterility Mosaic Disease (SMD / Pigeonpea Sterility Mosaic Virus): Transmitted by the microscopic eriophyid mite vector (Aceria cajani). Leaves show light green/dark green mosaic mottling; plants become stunted, bushy with excessive vegetative branching, and completely fail to produce flowers and pods ('sterile field'). Management: Rogue out early infected plants; Spray Fenazaquin 10% EC @ 2.0 mL/L OR Propargite 57% EC @ 2.5 mL/L OR Wettable Sulphur 80% WP @ 3.0 g/L to eliminate the vector mite; Cultivate resistant varieties (ICPL 87119 / Asha).`,
+    keywords: ["sterility mosaic", "smd", "బంజీ తెగులు", "కంది బంజీ", "aceria cajani", "eriophyid mite", "bushy growth", "mosaic virus"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 92,
+      printedPage: 59,
+      sectionHeader: "కందిలో బంజీ తెగులు (స్టెరిలిటీ మొజాయిక్) యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+  },
+  {
+    id: "rec_dis_groundnut_tikka",
+    title: "వేరుశెనగలో తిక్క ఆకు మచ్చ తెగులు (Tikka Leaf Spot) సమగ్ర నివారణ",
+    crop: "Groundnut",
+    category: "plant_diseases",
+    originalTeluguText: `తిక్క ఆకు మచ్చ తెగులు (Cercospora arachidicola & Cercosporidium personatum): వేరుశెనగ పంటను ఆశించే ప్రధాన శిలీంధ్ర తెగులు.
+లక్షణాలు:
+- ముందస్తు ఆకు మచ్చలు (Early leaf spot): ఆకుల పైభాగంలో ముదురు గోధుమ రంగు గుండ్రని మచ్చలు ఏర్పడి వాటి చుట్టూ స్పష్టమైన పసుపు వలయం (Yellow halo) ఉంటుంది.
+- ఆలస్యపు ఆకు మచ్చలు (Late leaf spot): ఆకుల అడుగుభాగంలో నల్లటి గుండ్రని మచ్చలు ఏర్పడతాయి. తెగులు ఉధృతమైతే ఆకులు పూర్తిగా రాలిపోయి కొమ్మలు మాత్రమే మిగులుతాయి. కాయలు సరిగ్గా ఊరవు.
+నివారణ:
+1. తెగులు లక్షణాలు కనిపించిన వెంటనే: హెక్సాకోనజోల్ 5% SC @ 2.0 మి.లీ లేదా మాంకోజెబ్ 75% WP @ 2.5 గ్రాములు లేదా టెబుకొనజోల్ 25.9% EC @ 1.0 మి.లీ లీటరు నీటికి కలిపి 12-15 రోజుల వ్యవధిలో రెండుసార్లు పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `వేరుశెనగ తిక్క ఆకు మచ్చ తెగులు: ఆకులపై పసుపు వలయంతో గోధుమ/నలుపు మచ్చలు, ఆకులు రాలిపోవడం. మందు: హెక్సాకోనజోల్ 5% SC @ 2 మి.లీ/లీ లేదా మాంకోజెబ్ @ 2.5 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Groundnut Tikka Leaf Spot (Cercospora arachidicola & Cercosporidium personatum): Most widespread foliar fungal disease. Early leaf spots are reddish-brown surrounded by a prominent yellow chlorotic halo. Late leaf spots are circular carbon-black without halo on lower leaf surface. Severe infection causes massive premature defoliation, drastically cutting pod yield and kernel oil content. Management: Foliar spray of Hexaconazole 5% SC @ 2.0 mL/L OR Mancozeb 75% WP @ 2.5 g/L OR Tebuconazole 25.9% EC @ 1.0 mL/L at 12–15 day intervals.`,
+    keywords: ["tikka leaf spot", "tikka", "తిక్క ఆకు మచ్చ", "cercospora", "వేరుశెనగ తెగులు", "leaf spot", "mancozeb", "hexaconazole", "tebuconazole"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 98,
+      printedPage: 65,
+      sectionHeader: "వేరుశెనగలో తిక్క ఆకు మచ్చ తెగులు నివారణ",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "hexaconazole_5_sc",
+  },
+  {
+    id: "rec_dis_groundnut_collar_rot",
+    title: "వేరుశెనగలో మొదలు కుళ్ళు తెగులు (Collar Rot / Seedling Blight) నివారణ",
+    crop: "Groundnut",
+    category: "plant_diseases",
+    originalTeluguText: `మొదలు కుళ్ళు తెగులు (Aspergillus niger): మొలక దశ నుండి 30 రోజుల వరకు ఎక్కువగా కనిపిస్తుంది. నేల మట్టం వద్ద కాండం మెత్తబడి కుళ్ళిపోతుంది. కుళ్ళిన భాగంపై నల్లటి మసి లాంటి బూజు కనిపిస్తుంది. మొక్కలు వేగంగా వడలిపోయి చనిపోతాయి.
+నివారణ:
+1. విత్తనాన్ని లోతుగా విత్తకూడదు (5 సెం.మీ మించరాదు).
+2. విత్తనశుద్ధి తప్పనిసరి: కిలో విత్తనానికి కార్బెండజిమ్ 12% + మాంకోజెబ్ 63% WP (సాఫ్) @ 2 గ్రాములు లేదా ట్రైకోడెర్మా విరిడే @ 10 గ్రాములు కలిపి విత్తనశుద్ధి చేయాలి.
+3. లక్షణాలు కనిపిస్తే మొదళ్ళ వద్ద సాఫ్ @ 2 గ్రా/లీ కలిపి తడపాలి (Drenching).`,
+    normalizedTeluguText: `వేరుశెనగ మొదలు కుళ్ళు: మొలక దశలో మొదలు వద్ద నల్లటి బూజు, మొక్కలు చనిపోవడం. విత్తనశుద్ధి: సాఫ్ @ 2 గ్రా/కిలో లేదా ట్రైకోడెర్మా @ 10 గ్రా/కిలో. లోతుగా విత్తరాదు.`,
+    englishText: `Groundnut Collar Rot / Crown Rot (Aspergillus niger): Fungal infection attacks germinating seedlings and plants up to 30 days after emergence. Soil-line collar turns water-soaked, blackens, and is covered with sooty black fungal spore masses. Seedlings collapse and rot. Management: Avoid deep sowing (>5 cm); Mandatory seed treatment with Carbendazim 12% + Mancozeb 63% WP (Saaf) @ 2 g/kg seed or Trichoderma viride @ 10 g/kg seed; Soil drench base with Saaf @ 2.0 g/L if disease starts.`,
+    keywords: ["collar rot", "మొదలు కుళ్ళు", "aspergillus niger", "crown rot", "వేరుశెనగ మొదలు కుళ్ళు", "saaf", "trichoderma", "seedling blight"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 99,
+      printedPage: 66,
+      sectionHeader: "వేరుశెనగలో మొదలు కుళ్ళు తెగులు నివారణ",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "carbendazim_12_mancozeb_63_wp",
+  },
+  {
+    id: "rec_dis_groundnut_stem_rot",
+    title: "వేరుశెనగలో కాండం కుళ్ళు తెగులు (Stem Rot / Sclerotium Rolfsii) నివారణ",
+    crop: "Groundnut",
+    category: "plant_diseases",
+    originalTeluguText: `కాండం కుళ్ళు తెగులు (Sclerotium rolfsii): నేల మట్టం వద్ద కాండం మరియు ప్రధాన కొమ్మలపై తెల్లటి దూది లాంటి బూజు వ్యాపిస్తుంది. తర్వాత ఆవగింజల పరిమాణంలో గోధుమ రంగు శిలీంధ్ర గుళికలు (Sclerotia) కనిపిస్తాయి. కొమ్మలు మరియు వేర్లు కుళ్ళిపోయి మొక్కలు ఎండిపోతాయి.
+నివారణ:
+1. పంట మార్పిడి చేయాలి; వేసవిలో లోతు దుక్కులు చేసి తెగులు గుళికలు నశించేలా చేయాలి.
+2. ఎకరానికి 100 కిలోల వేప పిండిని ఆఖరి దుక్కిలో వేయాలి.
+3. రసాయన మందు: తెగులు ఆరంభంలో హెక్సాకోనజోల్ 5% SC @ 2.0 మి.లీ లేదా టెబుకొనజోల్ @ 1.5 మి.లీ లీటరు నీటికి కలిపి మొక్కల మొదళ్ళు తడిచేలా పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `వేరుశెనగ కాండం కుళ్ళు: మొదలు వద్ద తెల్లటి దూది బూజు, ఆవ గింజల్లాంటి గుళికలు. ఆఖరి దుక్కిలో వేపపిండి 100 కిలోలు/ఎకరం. మందు: హెక్సాకోనజోల్ @ 2 మి.లీ/లీ మొక్కల మొదళ్ళ వద్ద పిచికారీ చేయాలి.`,
+    englishText: `Groundnut Stem Rot / Sclerotium Wilt (Sclerotium rolfsii): White fan-like cottony fungal mycelial web forms on stems and collars near soil line, later developing mustard seed-like brown resting bodies (sclerotia). Infected stems rot and collapse. Management: Deep summer ploughing; Apply 100 kg Neem cake per acre at final ploughing; Spray Hexaconazole 5% SC @ 2.0 mL/L or Tebuconazole @ 1.5 mL/L directed to plant base.`,
+    keywords: ["stem rot", "కాండం కుళ్ళు", "sclerotium rolfsii", "white mycelium", "sclerotia", "hexaconazole", "groundnut stem rot"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 100,
+      printedPage: 67,
+      sectionHeader: "వేరుశెనగలో కాండం కుళ్ళు తెగులు నివారణ",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "hexaconazole_5_sc",
+  },
+  {
+    id: "rec_dis_turmeric_leaf_spot",
+    title: "పసుపులో ఆకు మచ్చ తెగులు (Colletotrichum Leaf Spot) సమగ్ర నివారణ",
+    crop: "Turmeric",
+    category: "plant_diseases",
+    originalTeluguText: `ఆకు మచ్చ తెగులు (Colletotrichum capsici): తెలంగాణలో పసుపు సాగులో వర్షాకాలంలో (ఆగస్టు-అక్టోబర్) విస్తారంగా వ్యాపిస్తుంది.
+లక్షణాలు: ఆకులపై దీర్ఘవృత్తాకారంలో గోధుమ రంగు మచ్చలు ఏర్పడి వాటి చుట్టూ పసుపు వలయం ఉంటుంది. మచ్చల మధ్య భాగంలో కేంద్రీకృత వలయాలు (Concentric rings) కనిపిస్తాయి. మచ్చలు కలిసిపోయి ఆకులు ఎండిపోయి పైనుంచి కిందికి రాలిపోతాయి. దుంపల బరువు గణనీయంగా తగ్గుతుంది.
+నివారణ:
+1. తెగులు లక్షణాలు కనిపించగానే: మాంకోజెబ్ 75% WP @ 2.5 గ్రాములు లేదా ప్రొపికోనజోల్ 25% EC (టిల్ట్) @ 1.0 మి.లీ లీటరు నీటికి కలిపి 15 రోజుల వ్యవధిలో రెండుసార్లు ఆకులపై పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `పసుపు ఆకు మచ్చ తెగులు: ఆకులపై గోధుమ రంగు దీర్ఘవృత్తాకార మచ్చలు, పసుపు వలయం. మందు: మాంకోజెబ్ @ 2.5 గ్రా/లీ లేదా ప్రొపికోనజోల్ (టిల్ట్) @ 1 మి.లీ/లీ 15 రోజుల వ్యవధిలో పిచికారీ చేయాలి.`,
+    englishText: `Turmeric Colletotrichum Leaf Spot (Colletotrichum capsici): Prevalent during humid monsoon months (August–October). Elliptical brown spots with distinct yellow chlorotic haloes and concentric rings develop on leaf blades. Lesions coalesce causing severe drying of foliage and hampering rhizome bulking. Management: Spray Mancozeb 75% WP @ 2.5 g/L OR Propiconazole 25% EC (Tilt) @ 1.0 mL/L twice at 15-day intervals.`,
+    keywords: ["turmeric leaf spot", "పసుపు ఆకు మచ్చ", "colletotrichum capsici", "leaf spot", "పసుపు తెగులు", "mancozeb", "propiconazole", "tilt"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 118,
+      printedPage: 91,
+      sectionHeader: "పసుపులో ఆకు మచ్చ తెగులు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "propiconazole_25_ec",
+  },
+  {
+    id: "rec_dis_tomato_early_blight",
+    title: "టమాటాలో ముందస్తు ఆకు మచ్చ తెగులు (Early Blight / Alternaria) నివారణ",
+    crop: "Tomato",
+    category: "plant_diseases",
+    originalTeluguText: `ముందస్తు ఆకు మచ్చ తెగులు (Alternaria solani): టమాటాలో ప్రధాన శిలీంధ్ర తెగులు.
+లక్షణాలు: మొదట దిగువ ముదురు ఆకులపై గుండ్రని ముదురు గోధుమ-నలుపు మచ్చలు ఏర్పడతాయి. ఈ మచ్చలలో కేంద్రీకృత వలయాలు (Target board pattern) స్పష్టంగా కనిపిస్తాయి. తెగులు ఉధృతమైతే ఆకులు పసుపుబారి రాలిపోతాయి. కాయల తొడిమ వద్ద నల్లటి నొక్కుడు మచ్చలు ఏర్పడతాయి.
+నివారణ:
+1. పంట మార్పిడి పాటించాలి; మొక్కల చుట్టూ గాలి వెలుతురు ఉండేలా నాటుకోవాలి.
+2. రసాయన పిచికారీ: మాంకోజెబ్ 75% WP @ 2.5 గ్రాములు లేదా అజోక్సిస్ట్రోబిన్ 18.2% + డైఫెనోకోనజోల్ 11.4% SC (కస్టోడియా) @ 1.0 మి.లీ లేదా కాపర్ ఆక్సిక్లోరైడ్ 50% WP @ 3.0 గ్రాములు లీటరు నీటికి కలిపి 10-12 రోజుల వ్యవధిలో పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `టమాటా ముందస్తు ఆకు మచ్చ (ఆల్టర్నేరియా): ఆకులపై టార్గెట్ బోర్డు వలయాల నల్లటి మచ్చలు. మందు: మాంకోజెబ్ @ 2.5 గ్రా/లీ లేదా కస్టోడియా @ 1 మి.లీ/లీ లేదా కాపర్ ఆక్సిక్లోరైడ్ @ 3 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Tomato Early Blight (Alternaria solani): Devastating foliar fungal disease. Starts on older lower foliage as circular dark brown/black lesions exhibiting distinctive concentric rings ('target-board' appearance). Foliage turns chlorotic and drops prematurely. Sunken concentric lesions also develop on green and ripe fruits near calyx attachment. Management: Spray Mancozeb 75% WP @ 2.5 g/L OR Azoxystrobin 18.2% + Difenoconazole 11.4% SC @ 1.0 mL/L OR Copper Oxychloride 50% WP @ 3.0 g/L at early disease appearance.`,
+    keywords: ["tomato early blight", "early blight", "ముందస్తు ఆకు మచ్చ", "alternaria solani", "target board rings", "టమాటా తెగులు", "mancozeb", "custodia"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 126,
+      printedPage: 99,
+      sectionHeader: "టమాటాలో ఆకు మచ్చ తెగులు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "mancozeb_75_wp",
+  },
+  {
+    id: "rec_dis_tomato_leaf_curl",
+    title: "టమాటాలో ఆకు ముడత వైరస్ తెగులు (Tomato Leaf Curl Virus / ToLCV) నివారణ",
+    crop: "Tomato",
+    category: "plant_diseases",
+    originalTeluguText: `ఆకు ముడత వైరస్ తెగులు (ToLCV): తెల్లదోమ (Bemisia tabaci) ద్వారా వ్యాపించే తీవ్రమైన వైరస్ తెగులు.
+లక్షణాలు: మొక్కల పైభాగంలోని లేత ఆకులు పైకి ముడుచుకుని, ముడతలు పడి గిడసబారిపోతాయి. ఈనెల మధ్య భాగం పసుపుబారి, ఆకులు దళసరిగా మారతాయి. మొక్కలు గిడసబారి పూత, కాయలు కాయవు.
+నివారణ:
+1. నర్సరీ మరియు ప్రధాన పొలంలో 20 పసుపు రంగు జిగురు అట్టలను (Yellow sticky traps) అమర్చి తెల్లదోమను ఆకర్షించాలి.
+2. తెగులు వ్యాప్తిని నిరోధించడానికి తెల్లదోమ నివారణ: థయామిథోక్సమ్ 25% WG @ 0.3 గ్రాములు లేదా డయాఫెంథియురాన్ 50% WP @ 1.25 గ్రాములు లేదా ఎసిటామిప్రిడ్ 20% SP @ 0.2 గ్రాములు లీటరు నీటికి కలిపి పిచికారీ చేయాలి.
+3. తెగులు సోకిన మొదటి మొక్కలను వెంటనే పీకి నాశనం చేయాలి.`,
+    normalizedTeluguText: `టమాటా ఆకు ముడత వైరస్: ఆకులు పైకి ముడుచుకుని గిడసబారడం, పూత కాయ రాకపోవడం. తెల్లదోమ ద్వారా వ్యాప్తి. పసుపు జిగురు అట్టలు 20/ఎకరం. మందు: థయామిథోక్సమ్ 25% WG @ 0.3 గ్రా/లీ లేదా డయాఫెంథియురాన్ @ 1.25 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Tomato Leaf Curl Virus (ToLCV): Destructive begomovirus transmitted by the silverleaf whitefly (Bemisia tabaci). Symptoms: Severe upward curling, crinkling, puckering, vein chlorosis, and thickening of leaves with stunted bushy growth and flower dropping. Yield loss up to 100% when infected within 20 days of transplanting. Management: Erect 20 yellow sticky traps/acre; Vector control: Spray Thiamethoxam 25% WG @ 0.3 g/L OR Diafenthiuron 50% WP @ 1.25 g/L to eliminate whitefly vectors; Rogue out early infected plants.`,
+    keywords: ["tomato leaf curl", "leaf curl virus", "ఆకు ముడత వైరస్", "tolcv", "whitefly vector", "తెల్లదోమ", "ముడత", "thiamethoxam", "actara"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 127,
+      printedPage: 100,
+      sectionHeader: "టమాటాలో ఆకు ముడత వైరస్ తెగులు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "thiamethoxam_25_wg",
+  },
+  {
+    id: "rec_dis_tomato_late_blight",
+    title: "టమాటాలో ఆలస్యపు ఆకు ఎండు తెగులు (Tomato Late Blight) నివారణ",
+    crop: "Tomato",
+    category: "plant_diseases",
+    originalTeluguText: `ఆలస్యపు ఆకు ఎండు తెగులు (Phytophthora infestans): చల్లని మరియు అధిక తేమ గల వాతావరణంలో (నవంబర్-జనవరి) తీవ్రంగా ఆశిస్తుంది.
+లక్షణాలు: ఆకుల అంచులపై నీటిలో నానినట్లుగా కనిపించే ముదురు గోధుమ-నల్లటి మచ్చలు ఏర్పడతాయి. తెల్లవారుజామున ఆకుల అడుగుభాగాన తెల్లటి బూజు లాంటి శిలీంధ్రం కనిపిస్తుంది. తెగులు కాండం మరియు కాయలకు వ్యాపించి కాయలపై ముదురు గోధుమ రంగు గట్టి మచ్చలు ఏర్పడి కుళ్ళిపోతాయి.
+నివారణ:
+1. చల్లని మబ్బుల వాతావరణం ఉన్నప్పుడు ముందస్తుగా: మాంకోజెబ్ 75% WP @ 2.5 గ్రాములు లీటరు నీటికి పిచికారీ చేయాలి.
+2. తెగులు కనిపించగానే: మెటలాక్సిల్ 8% + మాంకోజెబ్ 64% WP (రిడోమిల్ MZ) @ 2.5 గ్రాములు లేదా సైమోక్సానిల్ 8% + మాంకోజెబ్ 64% WP @ 2.0 గ్రాములు లీటరు నీటికి కలిపి పిచికారీ చేయాలి.`,
+    normalizedTeluguText: `టమాటా ఆలస్యపు ఆకు ఎండు తెగులు: చల్లని తేమ వాతావరణంలో ఆకులపై తడి మచ్చలు, తెల్లటి బూజు, కాయల కుళ్ళు. మందు: మెటలాక్సిల్ + మాంకోజెబ్ (రిడోమిల్ MZ) @ 2.5 గ్రా/లీ లేదా మాంకోజెబ్ @ 2.5 గ్రా/లీ పిచికారీ చేయాలి.`,
+    englishText: `Tomato Late Blight (Phytophthora infestans): Highly destructive during cool, overcast, foggy, humid winter weather. Symptoms: Rapidly enlarging water-soaked oily irregular dark lesions on foliage. A delicate whitish downy fungal growth appears on undersides of leaves in early morning. Extends to stems and fruits causing hard, dark, oily rot. Management: Preventive: Mancozeb 75% WP @ 2.5 g/L; Curative upon initiation: Metalaxyl 8% + Mancozeb 64% WP (Ridomil MZ) @ 2.5 g/L OR Cymoxanil 8% + Mancozeb 64% WP @ 2.0 g/L.`,
+    keywords: ["tomato late blight", "late blight", "ఆలస్యపు ఆకు ఎండు తెగులు", "phytophthora infestans", "water soaked lesions", "ridomil", "metalaxyl", "mancozeb"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 128,
+      printedPage: 101,
+      sectionHeader: "టమాటాలో ఆలస్యపు ఆకు ఎండు తెగులు యాజమాన్యం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
+    dosageConfidence: "high_verified",
+    verifiedChemicalId: "mancozeb_75_wp",
+  },
+  {
+    id: "rec_nutr_maize_zinc_deficiency",
+    title: "మొక్కజొన్నలో జింక్ లోపం / తెల్ల మొవ్వు (Zinc Deficiency - White Bud) నివారణ",
+    crop: "Maize",
+    category: "soil_nutrients",
+    originalTeluguText: `మొక్కజొన్నలో జింక్ లోపం (తెల్ల మొవ్వు / White Bud): తెలంగాణలోని సున్నం ఎక్కువగా ఉన్న నేలలు మరియు చౌడు నేలల్లో జింక్ లోపం సర్వసాధారణం.
+లక్షణాలు: విత్తిన 2-3 వారాల తర్వాత పై చిగురు ఆకుల ఈనెల మధ్య భాగంలో తెల్లని లేదా లేత పసుపు రంగు వెడల్పాటి చారలు (White/yellow bands) ఏర్పడతాయి. దీనిని రైతులు "తెల్ల మొవ్వు" అంటారు. కణుపుల మధ్య దూరం తగ్గి మొక్కలు విపరీతంగా గిడసబారిపోతాయి.
+నివారణ:
+1. ఆఖరి దుక్కిలో ఎకరానికి 20 కిలోల జింక్ సల్ఫేట్ (21%) నేలలో వేయాలి (ఇది 3 పంటలకు సరిపోతుంది).
+2. నిలబడిన పైరులో లోపం కనిపిస్తే: లీటరు నీటికి 2.0 గ్రాముల జింక్ సల్ఫేట్ (21%) + 10.0 గ్రాముల యూరియా కలిపి వారం వ్యవధిలో రెండుసార్లు ఆకులపై పిచికారీ చేయాలి.
+ముఖ్య గమనిక: జింక్ సల్ఫేట్ ను DAP లేదా కాంప్లెక్స్ ఎరువులతో నేరుగా కలిపి చల్లరాదు.`,
+    normalizedTeluguText: `మొక్కజొన్న జింక్ లోపం (తెల్ల మొవ్వు): పై ఆకులపై తెల్లని చారలు, మొక్కలు గిడసబారడం. ఆఖరి దుక్కిలో 20 కిలోల జింక్ సల్ఫేట్ వేయాలి. పైపాటుగా: 2 గ్రా జింక్ సల్ఫేట్ + 10 గ్రా యూరియా లీటరు నీటికి పిచికారీ చేయాలి.`,
+    englishText: `Maize Zinc Deficiency (White Bud): Common in high pH, calcareous and light sandy soils of Telangana. Emerging tender leaves develop broad bleached yellowish-white bands between midrib and margin ('White Bud' symptom). Internodes are shortened causing severe stunting and poor cob development. Prevention: Broadcast 20 kg Zinc Sulphate (21%) per acre at final ploughing. Corrective foliar spray: 2.0 g Zinc Sulphate (21%) + 10.0 g Urea per liter of water sprayed twice at 7–10 day intervals. Never mix Zinc Sulphate directly with phosphatic fertilizers (DAP).`,
+    keywords: ["maize zinc deficiency", "white bud", "జింక్ లోపం", "తెల్ల మొవ్వు", "zinc sulphate", "ఆకులు పసుపుబారడం", "chlorosis", "మొక్కజొన్న జింక్"],
+    citation: {
+      documentTitle: "Telangana Vyavasaayam Diksoochi 2019–2020",
+      publisher: "PJTAU",
+      publicationMonthYear: "2019-2020",
+      filename: "Vyavasaayam-Diksoochi-2019-2020.pdf",
+      pdfPage: 79,
+      printedPage: 46,
+      sectionHeader: "మొక్కజొన్నలో సూక్ష్మపోషకాల యాజమాన్యం — జింక్ లోపం",
+      sourcePriority: "pjtau_diksoochi_baseline",
+    },
+    qualityStatus: "verified_agricultural_record",
+    lastReviewDate: "2026-11-29",
     dosageConfidence: "high_verified",
   },
 
