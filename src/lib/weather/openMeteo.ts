@@ -70,8 +70,14 @@ export function interpretWeatherCode(code: number): { en: string; te: string } {
 const CACHE_PREFIX = "smartfarm_weather_cache_";
 const CACHE_TTL_MS = 30 * 60 * 1000; // 30 minutes
 
-export async function fetchLiveDistrictWeather(district: string = "Jagtial"): Promise<LiveWeatherData> {
-  const coords = TELANGANA_DISTRICTS[district] || TELANGANA_DISTRICTS.Jagtial;
+export async function fetchLiveDistrictWeather(district?: string): Promise<LiveWeatherData | null> {
+  if (!district || district.trim() === "") {
+    return null;
+  }
+  const coords = TELANGANA_DISTRICTS[district];
+  if (!coords) {
+    return null;
+  }
   const cacheKey = `${CACHE_PREFIX}${district.toLowerCase()}`;
 
   // 1. Check client localStorage cache

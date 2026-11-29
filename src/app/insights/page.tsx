@@ -200,7 +200,11 @@ export default function InsightsPage() {
 
   // Fetch real Open-Meteo weather
   useEffect(() => {
-    fetchLiveDistrictWeather(profile.district).then((w) => setWeather(w));
+    if (profile.district) {
+      fetchLiveDistrictWeather(profile.district).then((w) => setWeather(w));
+    } else {
+      setWeather(null);
+    }
   }, [profile.district]);
 
   // Resolve active crop configuration

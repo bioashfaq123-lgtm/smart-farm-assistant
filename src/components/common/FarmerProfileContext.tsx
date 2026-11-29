@@ -17,6 +17,7 @@ import { DemoFarmer } from "@/lib/auth/demoProfiles";
 interface FarmerProfileContextType {
   profile: FarmerProfile;
   updateProfile: (updates: Partial<FarmerProfile>) => void;
+  selectDistrict: (district: string) => void;
   resetToSample: () => void;
   isModalOpen: boolean;
   openProfileModal: () => void;
@@ -34,6 +35,7 @@ interface FarmerProfileContextType {
 const FarmerProfileContext = createContext<FarmerProfileContextType>({
   profile: EMPTY_INITIAL_FARMER,
   updateProfile: () => {},
+  selectDistrict: () => {},
   resetToSample: () => {},
   isModalOpen: false,
   openProfileModal: () => {},
@@ -120,6 +122,38 @@ export function FarmerProfileProvider({ children }: { children: React.ReactNode 
     };
   }, []);
 
+  const selectDistrict = (districtName: string) => {
+    if (!districtName) {
+      const updated = saveFarmerProfile({
+        district: "",
+        districtTe: "",
+        mandal: "",
+        mandalTe: "",
+        village: "",
+        villageTe: "",
+        isCustom: false,
+      });
+      setProfile(updated);
+      if (typeof window !== "undefined") {
+        localStorage.removeItem("smartfarm_farmer_district");
+      }
+      return;
+    }
+    const meta = TELANGANA_DISTRICTS[districtName];
+    const updates: Partial<FarmerProfile> = {
+      district: districtName,
+      districtTe: meta?.nameTe || districtName,
+      mandal: profile.mandal || meta?.defaultMandal || "",
+      village: profile.village || meta?.defaultVillage || "",
+      isCustom: true,
+    };
+    const updated = saveFarmerProfile(updates);
+    setProfile(updated);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("smartfarm_farmer_district", districtName);
+    }
+  };
+
   const updateProfile = (updates: Partial<FarmerProfile>) => {
     const updated = saveFarmerProfile(updates);
     setProfile(updated);
@@ -128,6 +162,9 @@ export function FarmerProfileProvider({ children }: { children: React.ReactNode 
     if (typeof window !== "undefined") {
       localStorage.setItem("smartfarm_logged_in", "true");
       localStorage.setItem("smartfarm_has_registered", "true");
+      if (updated.district) {
+        localStorage.setItem("smartfarm_farmer_district", updated.district);
+      }
     }
   };
 
@@ -188,6 +225,8 @@ export function FarmerProfileProvider({ children }: { children: React.ReactNode 
     setIsLoggedIn(false);
     if (typeof window !== "undefined") {
       localStorage.setItem("smartfarm_logged_in", "false");
+      localStorage.removeItem("smartfarm_farmer_district");
+      localStorage.removeItem("smartfarm_farmer_profile");
       // Keep smartfarm_has_registered permanent
       localStorage.setItem("smartfarm_has_registered", "true");
     }
@@ -195,6 +234,12 @@ export function FarmerProfileProvider({ children }: { children: React.ReactNode 
       ...EMPTY_INITIAL_FARMER,
       name: "",
       nameTe: "",
+      district: "",
+      districtTe: "",
+      mandal: "",
+      mandalTe: "",
+      village: "",
+      villageTe: "",
       phone: "",
       email: "",
       isCustom: false,
@@ -209,6 +254,7 @@ export function FarmerProfileProvider({ children }: { children: React.ReactNode 
       value={{
         profile,
         updateProfile,
+        selectDistrict,
         resetToSample,
         isModalOpen,
         openProfileModal: () => setIsModalOpen(true),
@@ -270,9 +316,9 @@ function FarmerProfileModal({
   onClose: () => void;
 }) {
   const [name, setName] = useState(profile.name);
-  const [district, setDistrict] = useState(profile.district || "Jagtial");
-  const [mandal, setMandal] = useState(profile.mandal || "Dharmapuri");
-  const [village, setVillage] = useState(profile.village || "Mallapur");
+  const [district, setDistrict] = useState(profile.district || "");
+  const [mandal, setMandal] = useState(profile.mandal || "");
+  const [village, setVillage] = useState(profile.village || "");
   const [areaAcre, setAreaAcre] = useState(profile.areaAcre || 4);
   const [areaGunta, setAreaGunta] = useState(profile.areaGunta || 0);
   const [primaryCrop, setPrimaryCrop] = useState(profile.primaryCrop || "");
@@ -349,7 +395,7 @@ function FarmerProfileModal({
               Farmer Profile &amp; Settings
             </h3>
             <p className="text-xs text-stone-500">
-              Registered farm parameters &bull; {district}, Telangana
+              {district ? `Registered farm parameters • ${district}, Telangana` : "Configure your farm location & crop"}
             </p>
           </div>
           <button
@@ -379,13 +425,19 @@ function FarmerProfileModal({
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
-                District / జిల్లా
+                District / జిల్లా <span className="text-rose-500">*</span>
               </label>
               <select
                 value={district}
                 onChange={(e) => handleDistrictChange(e.target.value)}
                 className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 p-2.5 text-sm font-medium outline-none focus:ring-2 focus:ring-emerald-500"
+                required
               >
+                {!district && (
+                  <option value="" disabled>
+                    -- Select District --
+                  </option>
+                )}
                 {districtNames.map((d) => (
                   <option key={d} value={d}>
                     {d} ({TELANGANA_DISTRICTS[d]?.nameTe})

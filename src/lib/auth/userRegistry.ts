@@ -216,6 +216,9 @@ export function registerNewFarmer(data: {
       localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(updatedUsers));
       localStorage.setItem("smartfarm_logged_in", "true");
       localStorage.setItem("smartfarm_has_registered", "true");
+      if (newProfile.district) {
+        localStorage.setItem("smartfarm_farmer_district", newProfile.district);
+      }
     } catch (e) {}
   }
 
@@ -253,10 +256,19 @@ export function authenticateWithPassword(
   }
 
   // Successful login: load their saved farmer profile directly
-  saveFarmerProfile(user.profile);
+  const savedProfile: FarmerProfile = {
+    ...EMPTY_INITIAL_FARMER,
+    ...user.profile,
+    isCustom: true,
+    hasCompletedOnboarding: true,
+  };
+  saveFarmerProfile(savedProfile);
   if (typeof window !== "undefined") {
     localStorage.setItem("smartfarm_logged_in", "true");
     localStorage.setItem("smartfarm_has_registered", "true");
+    if (savedProfile.district) {
+      localStorage.setItem("smartfarm_farmer_district", savedProfile.district);
+    }
   }
 
   return { success: true, user };
@@ -274,24 +286,34 @@ export function authenticateWithGoogle(
 
   if (user) {
     // Existing registered user: login directly with saved farm profile
-    saveFarmerProfile(user.profile);
+    const savedProfile: FarmerProfile = {
+      ...EMPTY_INITIAL_FARMER,
+      ...user.profile,
+      isCustom: true,
+      hasCompletedOnboarding: true,
+    };
+    saveFarmerProfile(savedProfile);
     if (typeof window !== "undefined") {
       localStorage.setItem("smartfarm_logged_in", "true");
       localStorage.setItem("smartfarm_has_registered", "true");
+      if (savedProfile.district) {
+        localStorage.setItem("smartfarm_farmer_district", savedProfile.district);
+      }
     }
     return { success: true, user, isNew: false };
   }
 
-  // First-time Google user: auto-register with default Telangana farm profile
-  // They can review or adjust in field setup
+  // First-time Google user: auto-register with chosen or detected Telangana farm profile
+  const savedDistrict = (typeof window !== "undefined" && localStorage.getItem("smartfarm_farmer_district")) || "Jagtial";
+  const distMeta = TELANGANA_DISTRICTS[savedDistrict] || TELANGANA_DISTRICTS["Jagtial"];
   const farmerName = name?.trim() || cleanEmail.split("@")[0].replace(/[._]/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const newAccount = registerNewFarmer({
     name: farmerName,
     email: cleanEmail,
     provider: "google",
-    district: "Jagtial",
-    mandal: "Dharmapuri",
-    village: "Mallapur",
+    district: savedDistrict,
+    mandal: distMeta.defaultMandal,
+    village: distMeta.defaultVillage,
     areaAcre: 4.5,
     areaGunta: 0,
     primaryCrop: "Paddy (వరి)",

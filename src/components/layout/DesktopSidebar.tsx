@@ -139,8 +139,10 @@ export function DesktopSidebar() {
               <MapPin className="h-3 w-3 shrink-0 text-emerald-600" />
               <span>
                 {profile.name
-                  ? `${profile.village}, ${profile.district}`
-                  : (lang === "te" ? "వివరాలు జోడించండి" : "Click to configure")}
+                  ? `${profile.village ? profile.village + ", " : ""}${profile.district}`
+                  : profile.district
+                  ? `${profile.district}, Telangana`
+                  : (lang === "te" ? "స్థానం ఎంచుకోండి" : "Location Not Set")}
               </span>
             </p>
           </div>

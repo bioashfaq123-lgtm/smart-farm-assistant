@@ -70,7 +70,7 @@ export function AuthModal({
   const [regPassword, setRegPassword] = useState("");
   const [showRegPassword, setShowRegPassword] = useState(false);
   const [regPhone, setRegPhone] = useState("");
-  const [regDistrict, setRegDistrict] = useState("Jagtial");
+  const [regDistrict, setRegDistrict] = useState(profile.district || "Jagtial");
   const [regMandal, setRegMandal] = useState("Dharmapuri");
   const [regVillage, setRegVillage] = useState("Mallapur");
   const [regAreaAcre, setRegAreaAcre] = useState("4.5");

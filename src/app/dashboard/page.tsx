@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/components/common/LanguageContext";
 import { useFarmerProfile } from "@/components/common/FarmerProfileContext";
+import { TELANGANA_DISTRICTS } from "@/lib/profile/farmerProfile";
 import { PLATFORM_FEATURES } from "@/lib/navigation/features";
 import { Card, CardHeader } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -42,7 +43,7 @@ import {
 
 export default function DashboardPage() {
   const { lang, t } = useLanguage();
-  const { profile, openProfileModal, openAuthModal, resetToSample, logout, hasRegistered } = useFarmerProfile();
+  const { profile, openProfileModal, openAuthModal, resetToSample, logout, hasRegistered, selectDistrict, isLoggedIn } = useFarmerProfile();
   const { telemetry } = useIoTTelemetry(8000);
 
   // Calculate dynamic crop age from farmer's actual sowing date
@@ -51,17 +52,30 @@ export default function DashboardPage() {
     : null;
 
   const [weather, setWeather] = useState<LiveWeatherData | null>(null);
-  const [loadingWeather, setLoadingWeather] = useState(true);
+  const [loadingWeather, setLoadingWeather] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
+    if (!profile.district || profile.district.trim() === "") {
+      setWeather(null);
+      setLoadingWeather(false);
+      return;
+    }
+
     setLoadingWeather(true);
-    fetchLiveDistrictWeather(profile.district).then((data) => {
-      if (isMounted) {
-        setWeather(data);
-        setLoadingWeather(false);
-      }
-    });
+    fetchLiveDistrictWeather(profile.district)
+      .then((data) => {
+        if (isMounted) {
+          setWeather(data);
+          setLoadingWeather(false);
+        }
+      })
+      .catch(() => {
+        if (isMounted) {
+          setWeather(null);
+          setLoadingWeather(false);
+        }
+      });
 
     return () => {
       isMounted = false;
@@ -206,15 +220,21 @@ export default function DashboardPage() {
         {/* Farm Profile Card */}
         <Card className="lg:col-span-2">
           <CardHeader
-            title={t("profile_title")}
-            subtitle={`${profile.village}, ${profile.mandal} Mandal, ${profile.district} (Telangana)`}
+            title={profile.name ? `${profile.name}'s Farm` : t("profile_title")}
+            subtitle={
+              profile.name
+                ? `${profile.village ? profile.village + ", " : ""}${profile.mandal ? profile.mandal + " Mandal, " : ""}${profile.district} (Telangana)`
+                : profile.district
+                ? `Guest Farm • ${profile.district}, Telangana`
+                : (lang === "te" ? "రైతు ప్రొఫైల్ • స్థానం ఎంచుకోలేదు" : "Guest Farmer • Location Not Set")
+            }
             icon={<Wheat className="h-5 w-5 text-agri-600 dark:text-agri-400" />}
             action={
               <button
                 onClick={openProfileModal}
                 className="text-xs font-semibold text-agri-700 dark:text-agri-400 hover:underline flex items-center gap-1"
               >
-                <span>Customize</span>
+                <span>{profile.name ? "Customize" : "Configure"}</span>
                 <Edit3 className="h-3 w-3" />
               </button>
             }
@@ -229,7 +249,7 @@ export default function DashboardPage() {
                 {profile.primaryCrop || (lang === "te" ? "పంటను ఎంచుకోండి" : "Crop Not Specified")}
               </p>
               <span className="text-[11px] text-agri-700 dark:text-agri-400 font-medium">
-                {profile.soilType}
+                {profile.soilType || (lang === "te" ? "నేల రకం: సెట్ చేయలేదు" : "Soil: Not Configured")}
               </span>
             </div>
 
@@ -238,12 +258,22 @@ export default function DashboardPage() {
                 {t("profile_land_size")}
               </span>
               <p className="mt-1 font-semibold text-stone-900 dark:text-stone-100">
-                {profile.areaAcre} {t("profile_acres")}{" "}
-                {profile.areaGunta > 0 ? `(${profile.areaGunta} ${t("profile_guntas")})` : ""}
+                {profile.areaAcre > 0 ? (
+                  <>
+                    {profile.areaAcre} {t("profile_acres")}{" "}
+                    {profile.areaGunta > 0 ? `(${profile.areaGunta} ${t("profile_guntas")})` : ""}
+                  </>
+                ) : (
+                  <span className="text-stone-500 text-sm">
+                    {lang === "te" ? "విస్తీర్ణం సెట్ చేయలేదు" : "Not Configured"}
+                  </span>
+                )}
               </p>
               <span className="text-[11px] text-stone-500 dark:text-stone-400">
                 {t("profile_irrigation")}:{" "}
-                <b className="text-stone-700 dark:text-stone-200">{profile.irrigationType}</b>
+                <b className="text-stone-700 dark:text-stone-200">
+                  {profile.irrigationType || (lang === "te" ? "సెట్ చేయలేదు" : "Not Set")}
+                </b>
               </span>
             </div>
 
@@ -279,15 +309,31 @@ export default function DashboardPage() {
           <div className="mt-4 flex flex-wrap gap-2 pt-2 border-t border-stone-100 dark:border-stone-800 items-center justify-between">
             <div className="flex flex-wrap gap-2">
               <Badge variant="normal">🌿 Telangana Agriculture</Badge>
-              <Badge variant="outline">📍 {profile.district} District</Badge>
-              <Badge variant="outline">💧 {profile.irrigationType}</Badge>
+              {profile.district ? (
+                <Badge variant="outline">📍 {profile.district} District</Badge>
+              ) : (
+                <Badge variant="outline" className="border-amber-300 text-amber-700 dark:text-amber-400">
+                  📍 {lang === "te" ? "స్థానం ఎంచుకోలేదు" : "Location Not Set"}
+                </Badge>
+              )}
+              {profile.irrigationType && (
+                <Badge variant="outline">💧 {profile.irrigationType}</Badge>
+              )}
             </div>
-            {!profile.isCustom && (
+            {profile.name ? (
               <button
                 onClick={openProfileModal}
-                className="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline"
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline"
               >
-                Change from Mallesham Goud →
+                {lang === "te" ? "ప్రొఫైల్ మార్చు →" : "Edit Farm Details →"}
+              </button>
+            ) : (
+              <button
+                onClick={() => openAuthModal("login")}
+                className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:underline flex items-center gap-1"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>{lang === "te" ? "లాగిన్ అవ్వండి →" : "Login to View Farm Profile →"}</span>
               </button>
             )}
           </div>
@@ -295,69 +341,181 @@ export default function DashboardPage() {
 
         {/* Real Open-Meteo Weather Card */}
         <Card className="flex flex-col justify-between">
-          <div>
-            <CardHeader
-              title={t("weather_title")}
-              subtitle={`${profile.district}, Telangana`}
-              icon={<CloudRain className="h-5 w-5 text-sky-600 dark:text-sky-400" />}
-              action={
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">
-                  {weather?.lastUpdatedText || "Live"}
-                </span>
-              }
-            />
+          {!profile.district || !weather ? (
+            <div className="flex flex-col justify-between h-full p-1 space-y-3">
+              <div>
+                <CardHeader
+                  title={t("weather_title")}
+                  subtitle={lang === "te" ? "స్థానం ఎంచుకోలేదు" : "Location Not Set"}
+                  icon={<CloudRain className="h-5 w-5 text-amber-500" />}
+                  action={
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-bold">
+                      {lang === "te" ? "స్థానం అవసరం" : "Location Required"}
+                    </span>
+                  }
+                />
 
-            <div className="text-center py-2">
-              <div className="flex items-center justify-center gap-1">
-                <span className="text-4xl font-extrabold text-stone-900 dark:text-white">
-                  {weather ? `${weather.temperatureC}°C` : "—°C"}
-                </span>
+                <div className="text-center py-3.5 px-3 rounded-2xl bg-stone-50 dark:bg-stone-850 border border-stone-200/80 dark:border-stone-800 mt-2">
+                  <div className="flex justify-center mb-2">
+                    <span className="p-2.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+                      <MapPin className="h-5 w-5 animate-pulse" />
+                    </span>
+                  </div>
+                  <h4 className="text-xs sm:text-sm font-bold text-stone-900 dark:text-white">
+                    {lang === "te" ? "వాతావరణం కోసం జిల్లాను ఎంచుకోండి" : "Select District to View Weather"}
+                  </h4>
+                  <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-1 max-w-xs mx-auto leading-relaxed">
+                    {lang === "te"
+                      ? "ఉష్ణోగ్రత, తేమ, గాలి వేగం మరియు వర్ష సూచన మీ స్థానాన్ని ఎంచుకున్న తర్వాత మాత్రమే చూపబడతాయి."
+                      : "Temperature, humidity, windspeed, and rainfall forecast will be displayed after setting your location."}
+                  </p>
+
+                  {/* District Dropdown Selector */}
+                  <div className="mt-3 text-left">
+                    <label className="text-[11px] font-bold text-stone-700 dark:text-stone-300 block mb-1">
+                      {lang === "te" ? "తెలంగాణ జిల్లా ఎంచుకోండి:" : "Choose Telangana District:"}
+                    </label>
+                    <select
+                      value=""
+                      onChange={(e) => {
+                        const chosen = e.target.value;
+                        if (chosen) selectDistrict(chosen);
+                      }}
+                      className="w-full rounded-xl border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-900 dark:text-stone-100 shadow-xs focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition cursor-pointer"
+                    >
+                      <option value="" disabled>
+                        {lang === "te" ? "-- జిల్లా / నగరం ఎంచుకోండి --" : "-- Select District / City --"}
+                      </option>
+                      {Object.keys(TELANGANA_DISTRICTS).map((dist) => (
+                        <option key={dist} value={dist}>
+                          {dist} ({TELANGANA_DISTRICTS[dist].nameTe})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Quick Action Buttons */}
+                  <div className="mt-3 flex items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof navigator !== "undefined" && "geolocation" in navigator) {
+                          navigator.geolocation.getCurrentPosition(
+                            (pos) => {
+                              const lat = pos.coords.latitude;
+                              const lon = pos.coords.longitude;
+                              let closestDist = "Jagtial";
+                              let minDist = Infinity;
+                              Object.entries(TELANGANA_DISTRICTS).forEach(([name, c]) => {
+                                const d = Math.hypot(c.lat - lat, c.lon - lon);
+                                if (d < minDist) {
+                                  minDist = d;
+                                  closestDist = name;
+                                }
+                              });
+                              selectDistrict(closestDist);
+                            },
+                            () => {
+                              selectDistrict("Jagtial");
+                            }
+                          );
+                        } else {
+                          selectDistrict("Jagtial");
+                        }
+                      }}
+                      className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/80 hover:bg-emerald-100 transition flex items-center gap-1 active:scale-95"
+                    >
+                      <MapPin className="h-3 w-3" />
+                      <span>{lang === "te" ? "GPS ద్వారా గుర్తించు" : "Detect Location"}</span>
+                    </button>
+                    {!profile.name && (
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal("login")}
+                        className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-stone-900 text-white dark:bg-white dark:text-stone-900 hover:opacity-90 transition flex items-center gap-1 active:scale-95"
+                      >
+                        <LogIn className="h-3 w-3" />
+                        <span>{lang === "te" ? "లాగిన్ అవ్వండి" : "Login"}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
               </div>
-              <p className="text-sm font-medium text-stone-600 dark:text-stone-300 mt-1">
-                {weather
-                  ? lang === "te"
-                    ? weather.weatherDescriptionTe
-                    : weather.weatherDescriptionEn
-                  : "Fetching live Open-Meteo data..."}
-              </p>
+
+              <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 p-2 text-center text-[10px] sm:text-[11px] text-amber-900 dark:text-amber-300 border border-amber-200/60 dark:border-amber-900/60">
+                🔒 {lang === "te" ? "స్థానం సెట్ చేయకుండా ఎలాంటి ఉష్ణోగ్రత లేదా డమ్మీ సమాచారం చూపబడదు." : "Live atmospheric metrics will only appear once you set or login with your location."}
+              </div>
             </div>
+          ) : (
+            <div>
+              <CardHeader
+                title={t("weather_title")}
+                subtitle={`${profile.district}, Telangana`}
+                icon={<CloudRain className="h-5 w-5 text-sky-600 dark:text-sky-400" />}
+                action={
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => selectDistrict("")}
+                      className="text-[10px] text-emerald-700 dark:text-emerald-400 hover:underline font-bold"
+                      title="Switch district"
+                    >
+                      (Change)
+                    </button>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300 font-bold">
+                      {weather?.lastUpdatedText || "Live"}
+                    </span>
+                  </div>
+                }
+              />
 
-            <div className="mt-4 grid grid-cols-2 gap-3 text-xs border-t border-stone-100 dark:border-stone-800 pt-3">
-              <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
-                <Thermometer className="h-4 w-4 text-rose-500 shrink-0" />
-                <span>
-                  {t("weather_high")}: <b>{weather?.todayHighC ?? 32}°C</b>
-                </span>
+              <div className="text-center py-2">
+                <div className="flex items-center justify-center gap-1">
+                  <span className="text-4xl font-extrabold text-stone-900 dark:text-white">
+                    {weather.temperatureC}°C
+                  </span>
+                </div>
+                <p className="text-sm font-medium text-stone-600 dark:text-stone-300 mt-1">
+                  {lang === "te" ? weather.weatherDescriptionTe : weather.weatherDescriptionEn}
+                </p>
               </div>
-              <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
-                <Droplets className="h-4 w-4 text-sky-500 shrink-0" />
-                <span>
-                  {t("weather_humidity")}: <b>{weather?.humidityPct ?? 55}%</b>
-                </span>
+
+              <div className="mt-4 grid grid-cols-2 gap-3 text-xs border-t border-stone-100 dark:border-stone-800 pt-3">
+                <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
+                  <Thermometer className="h-4 w-4 text-rose-500 shrink-0" />
+                  <span>
+                    {t("weather_high")}: <b>{weather.todayHighC}°C</b>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
+                  <Droplets className="h-4 w-4 text-sky-500 shrink-0" />
+                  <span>
+                    {t("weather_humidity")}: <b>{weather.humidityPct}%</b>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
+                  <Wind className="h-4 w-4 text-stone-500 shrink-0" />
+                  <span>
+                    {t("weather_wind")}: <b>{weather.windSpeedKmH} km/h</b>
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
+                  <CloudRain className="h-4 w-4 text-indigo-500 shrink-0" />
+                  <span>
+                    {t("weather_rain_chance")}:{" "}
+                    <b className="text-indigo-600 dark:text-indigo-400">
+                      {weather.rainProbabilityPct}%
+                    </b>
+                  </span>
+                </div>
               </div>
-              <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
-                <Wind className="h-4 w-4 text-stone-500 shrink-0" />
-                <span>
-                  {t("weather_wind")}: <b>{weather?.windSpeedKmH ?? 8} km/h</b>
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-stone-600 dark:text-stone-400">
-                <CloudRain className="h-4 w-4 text-indigo-500 shrink-0" />
-                <span>
-                  {t("weather_rain_chance")}:{" "}
-                  <b className="text-indigo-600 dark:text-indigo-400">
-                    {weather?.rainProbabilityPct ?? 10}%
-                  </b>
-                </span>
+
+              <div className="mt-3 rounded-lg bg-sky-50 dark:bg-sky-950/40 p-2 text-center text-[11px] text-sky-900 dark:text-sky-300 border border-sky-100 dark:border-sky-900/50">
+                {weather.rainProbabilityPct >= 50
+                  ? `🌧️ High rain probability (${weather.rainProbabilityPct}%). Rain-skip will pause irrigation cycles to conserve water.`
+                  : `☀️ Favorable weather in ${profile.district}. Standard irrigation interval recommended.`}
               </div>
             </div>
-          </div>
-
-          <div className="mt-3 rounded-lg bg-sky-50 p-2 text-center text-[11px] text-sky-900 dark:bg-sky-950/40 dark:text-sky-300">
-            {weather && weather.rainProbabilityPct >= 50
-              ? `🌧️ High rain probability (${weather.rainProbabilityPct}%). Rain-skip will pause irrigation cycles to conserve water.`
-              : `☀️ Favorable weather in ${profile.district}. Standard irrigation interval recommended.`}
-          </div>
+          )}
         </Card>
       </div>
 

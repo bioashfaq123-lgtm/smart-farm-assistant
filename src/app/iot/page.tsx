@@ -80,7 +80,11 @@ export default function IoTPage() {
 
   // Fetch live ambient weather for the farm coordinates
   useEffect(() => {
-    fetchLiveDistrictWeather(profile.district).then((w) => setWeather(w));
+    if (profile.district) {
+      fetchLiveDistrictWeather(profile.district).then((w) => setWeather(w));
+    } else {
+      setWeather(null);
+    }
   }, [profile.district]);
 
   // Handle pump toggle

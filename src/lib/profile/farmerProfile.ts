@@ -270,20 +270,20 @@ export const TELANGANA_DISTRICTS: Record<
 export const EMPTY_INITIAL_FARMER: FarmerProfile = {
   name: "",
   nameTe: "",
-  district: "Jagtial",
-  districtTe: "జగిత్యాల",
-  mandal: "Dharmapuri",
-  mandalTe: "ధర్మపురి",
-  village: "Mallapur",
-  villageTe: "మల్లాపూర్",
-  areaAcre: 4.0,
+  district: "",
+  districtTe: "",
+  mandal: "",
+  mandalTe: "",
+  village: "",
+  villageTe: "",
+  areaAcre: 0,
   areaGunta: 0,
   primaryCrop: "",
   primaryCropTe: "",
-  soilType: "Red Sandy Loam (చల్కా నేలలు)",
-  soilTypeTe: "ఎర్ర చల్కా నేలలు",
-  irrigationType: "3 HP Submersible Borewell",
-  irrigationTypeTe: "3 హెచ్.పి సబ్మర్సిబుల్ బోరుబావి",
+  soilType: "",
+  soilTypeTe: "",
+  irrigationType: "",
+  irrigationTypeTe: "",
   sowingDate: "",
   phone: "",
   isCustom: false,
@@ -314,20 +314,45 @@ export const DEFAULT_SAMPLE_FARMER: FarmerProfile = {
 };
 
 const STORAGE_KEY = "smartfarm_farmer_profile";
+const DISTRICT_STORAGE_KEY = "smartfarm_farmer_district";
 
 export function getStoredFarmerProfile(): FarmerProfile {
   if (typeof window === "undefined") return EMPTY_INITIAL_FARMER;
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+    const isLoggedIn = localStorage.getItem("smartfarm_logged_in") === "true";
+    const explicitDistrict = localStorage.getItem(DISTRICT_STORAGE_KEY);
+
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.district) {
+      if (parsed) {
+        // If not logged in and profile has no farmer name, and no custom explicit district,
+        // do not assume a default district or dummy profile
+        if (!isLoggedIn && !parsed.name && !parsed.isCustom && !explicitDistrict) {
+          return EMPTY_INITIAL_FARMER;
+        }
+
+        const effectiveDistrict = parsed.district || explicitDistrict || "";
+        const districtMeta = effectiveDistrict ? TELANGANA_DISTRICTS[effectiveDistrict] : undefined;
+
         return {
           ...EMPTY_INITIAL_FARMER,
           ...parsed,
+          district: effectiveDistrict,
+          districtTe: parsed.districtTe || districtMeta?.nameTe || effectiveDistrict,
           hasCompletedOnboarding: parsed.hasCompletedOnboarding ?? Boolean(parsed.name && parsed.name.trim() !== ""),
         };
       }
+    } else if (explicitDistrict) {
+      const districtMeta = TELANGANA_DISTRICTS[explicitDistrict];
+      return {
+        ...EMPTY_INITIAL_FARMER,
+        district: explicitDistrict,
+        districtTe: districtMeta?.nameTe || explicitDistrict,
+        mandal: districtMeta?.defaultMandal || "",
+        village: districtMeta?.defaultVillage || "",
+        isCustom: true,
+      };
     }
   } catch (e) {
     // fallback
@@ -337,16 +362,26 @@ export function getStoredFarmerProfile(): FarmerProfile {
 
 export function saveFarmerProfile(profile: Partial<FarmerProfile>): FarmerProfile {
   const current = getStoredFarmerProfile();
+  const districtToSave = profile.district !== undefined ? profile.district : current.district;
+  const districtMeta = districtToSave ? TELANGANA_DISTRICTS[districtToSave] : undefined;
+
   const updated: FarmerProfile = {
     ...current,
     ...profile,
+    district: districtToSave,
+    districtTe: profile.districtTe || districtMeta?.nameTe || districtToSave,
     isCustom: true,
-    hasCompletedOnboarding: true,
+    hasCompletedOnboarding: profile.hasCompletedOnboarding ?? (Boolean(profile.name && profile.name.trim() !== "") || current.hasCompletedOnboarding),
   };
 
   if (typeof window !== "undefined") {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      if (updated.district && updated.district.trim() !== "") {
+        localStorage.setItem(DISTRICT_STORAGE_KEY, updated.district);
+      } else if (profile.district === "") {
+        localStorage.removeItem(DISTRICT_STORAGE_KEY);
+      }
       window.dispatchEvent(new Event("smartfarm_profile_updated"));
     } catch (e) {
       // storage error

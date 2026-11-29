@@ -84,11 +84,11 @@ export function Header() {
               {/* District Indicator */}
               <button
                 onClick={openProfileModal}
-                className="inline-flex items-center gap-1 text-stone-600 dark:text-stone-400 hover:text-emerald-700 font-semibold truncate text-[11px] sm:text-xs max-w-[110px] sm:max-w-[200px]"
+                className="inline-flex items-center gap-1 text-stone-600 dark:text-stone-400 hover:text-emerald-700 font-semibold truncate text-[11px] sm:text-xs max-w-[120px] sm:max-w-[200px]"
                 title="Click to change your farm district"
               >
                 <MapPin className="h-3 w-3 shrink-0 text-emerald-600" />
-                <span className="truncate">{profile.district || "Telangana"}</span>
+                <span className="truncate">{profile.district ? `${profile.district}` : (lang === "te" ? "స్థానం ఎంచుకోండి" : "Select Location")}</span>
               </button>
             </div>
           </div>
