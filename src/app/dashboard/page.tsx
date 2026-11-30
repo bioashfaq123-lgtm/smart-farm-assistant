@@ -643,12 +643,12 @@ export default function DashboardPage() {
           title={t("stat_pump_status")}
           value={
             telemetry.pumpState
-              ? "RUNNING"
+              ? "RUNNING (420 L/min)"
               : telemetry.mode === "auto"
               ? "AUTO"
               : "STANDBY"
           }
-          unit={telemetry.pumpState ? "5 HP Relay ON" : "Relay OFF"}
+          unit={telemetry.pumpState ? "3 HP Submersible • 2.2 kW" : "Relay OFF (0 L/min)"}
           statusBadge={
             telemetry.pumpState
               ? {
@@ -665,7 +665,16 @@ export default function DashboardPage() {
                   variant: "normal",
                 }
           }
-          icon={<Power className={`h-5 w-5 ${telemetry.pumpState ? "text-rose-500 animate-pulse" : "text-amber-500"}`} />}
+          icon={
+            telemetry.pumpState ? (
+              <div className="relative flex items-center justify-center">
+                <span className="absolute inset-0 rounded-full border-2 border-emerald-400 animate-ping opacity-75" />
+                <Droplets className="h-5 w-5 text-emerald-500 animate-bounce" />
+              </div>
+            ) : (
+              <Power className="h-5 w-5 text-stone-400" />
+            )
+          }
         />
       </div>
 

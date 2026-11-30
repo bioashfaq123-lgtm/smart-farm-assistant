@@ -29,7 +29,7 @@
 const char *WIFI_SSID = "FarmHotspot";
 const char *WIFI_PASS = "12345678";
 const char *DB_URL    = "https://smart-farm-assistant-32782-default-rtdb.firebaseio.com";
-const char *DB_PATH   = "field";
+const char *DB_PATH = "field2";
 
 // Hardware Pins
 const int SENSOR_PIN     = 34;    // Analog soil moisture probe (ADC1 - safe with Wi-Fi)
