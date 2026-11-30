@@ -11,7 +11,10 @@ function getDbUrl(): string {
   return url.replace(/\/+$/, "");
 }
 
-function getDbPath(): string {
+function getDbPath(zoneParam?: string | null): string {
+  if (zoneParam === "2" || zoneParam === "field2" || zoneParam === "zone2") {
+    return "field2";
+  }
   return (process.env.FIREBASE_DB_PATH || DEFAULT_DB_PATH).replace(/^\/+|\/+$/g, "");
 }
 
@@ -20,9 +23,11 @@ function getAuthQuery(): string {
   return secret ? `?auth=${encodeURIComponent(secret)}` : "";
 }
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const zoneParam = searchParams.get("zone") || searchParams.get("field");
   const dbUrl = getDbUrl();
-  const dbPath = getDbPath();
+  const dbPath = getDbPath(zoneParam);
   const authQuery = getAuthQuery();
   const endpoint = `${dbUrl}/${dbPath}.json${authQuery}`;
 
@@ -174,13 +179,15 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  const { searchParams } = new URL(request.url);
   const dbUrl = getDbUrl();
-  const dbPath = getDbPath();
   const authQuery = getAuthQuery();
 
   try {
     const body = await request.json();
-    const { action, value, ownerPin } = body;
+    const { action, value, ownerPin, zone, field } = body;
+    const zoneParam = zone || field || searchParams.get("zone") || searchParams.get("field");
+    const dbPath = getDbPath(zoneParam);
 
     // Owner authorization verification (owner session or valid owner pin/token)
     // Protected against unauthorized field water diversion

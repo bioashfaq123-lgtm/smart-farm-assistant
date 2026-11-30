@@ -38,10 +38,10 @@ const DEFAULT_STATE: IoTTelemetryState = {
   source: "Firebase Realtime Database",
 };
 
-const RTDB_URL = "https://smart-farm-assistant-32782-default-rtdb.firebaseio.com/field.json";
+const BASE_RTDB_URL = "https://smart-farm-assistant-32782-default-rtdb.firebaseio.com";
 
-function parseRawTelemetry(data: any): IoTTelemetryState {
-  if (!data || typeof data !== "object") return DEFAULT_STATE;
+function parseRawTelemetry(data: any, dbPath: string = "field"): IoTTelemetryState {
+  if (!data || typeof data !== "object") return { ...DEFAULT_STATE, dbPath };
 
   const nowMs = Date.now();
   const rawUpdated = data.updated ? parseInt(data.updated, 10) : null;
@@ -106,13 +106,13 @@ function parseRawTelemetry(data: any): IoTTelemetryState {
     hasFlowMeter: false,
     waterUsedLiters: null,
     history: historyPoints,
-    dbPath: "field",
+    dbPath,
     source: "Firebase Realtime Database REST API",
   };
 }
 
-export function useIoTTelemetry(pollIntervalMs: number = 2500) {
-  const [data, setData] = useState<IoTTelemetryState>(DEFAULT_STATE);
+export function useIoTTelemetry(pollIntervalMs: number = 2500, dbPath: string = "field") {
+  const [data, setData] = useState<IoTTelemetryState>({ ...DEFAULT_STATE, dbPath });
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [isOwner, setIsOwner] = useState<boolean>(false);
@@ -132,13 +132,15 @@ export function useIoTTelemetry(pollIntervalMs: number = 2500) {
     }
   }, []);
 
+  const rtdbEndpoint = `${BASE_RTDB_URL}/${dbPath}.json`;
+
   const fetchTelemetry = useCallback(async () => {
     try {
       // 1. Try direct Firebase Realtime Database REST (Zero proxy, full CORS, instant response)
-      const res = await fetch(RTDB_URL, { cache: "no-store" });
+      const res = await fetch(rtdbEndpoint, { cache: "no-store" });
       if (res.ok) {
         const rawJson = await res.json();
-        const parsed = parseRawTelemetry(rawJson);
+        const parsed = parseRawTelemetry(rawJson, dbPath);
         if (isMounted.current) {
           setData(parsed);
           setError(null);
@@ -150,7 +152,7 @@ export function useIoTTelemetry(pollIntervalMs: number = 2500) {
     } catch (err: any) {
       // 2. Fallback to server route if direct connection blocked
       try {
-        const fallbackRes = await fetch("/api/iot-telemetry", { cache: "no-store" });
+        const fallbackRes = await fetch(`/api/iot?zone=${dbPath === "field2" ? "2" : "1"}`, { cache: "no-store" });
         if (fallbackRes.ok) {
           const json = await fallbackRes.json();
           if (isMounted.current && json && !json.error) {
@@ -169,7 +171,7 @@ export function useIoTTelemetry(pollIntervalMs: number = 2500) {
         setIsLoading(false);
       }
     }
-  }, []);
+  }, [rtdbEndpoint, dbPath]);
 
   useEffect(() => {
     isMounted.current = true;
@@ -231,7 +233,7 @@ export function useIoTTelemetry(pollIntervalMs: number = 2500) {
       }
 
       // Direct PATCH to Firebase RTDB
-      const patchRes = await fetch(RTDB_URL, {
+      const patchRes = await fetch(rtdbEndpoint, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updates),

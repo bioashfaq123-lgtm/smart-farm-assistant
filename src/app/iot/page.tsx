@@ -51,6 +51,8 @@ type MetricTab = "moisture" | "temperature" | "humidity" | "ph";
 export default function IoTPage() {
   const { lang, t } = useLanguage();
   const { profile } = useFarmerProfile();
+  const [selectedZone, setSelectedZone] = useState<"field" | "field2">("field");
+
   const {
     telemetry,
     isLoading: isIoTRefreshing,
@@ -60,7 +62,11 @@ export default function IoTPage() {
     sendCommand,
     authenticateOwner,
     refresh,
-  } = useIoTTelemetry(3500);
+  } = useIoTTelemetry(3000, selectedZone);
+
+  // Background watchers for multi-node connection indicators
+  const { telemetry: zone1Telemetry } = useIoTTelemetry(5000, "field");
+  const { telemetry: zone2Telemetry } = useIoTTelemetry(5000, "field2");
 
   const [weather, setWeather] = useState<LiveWeatherData | null>(null);
   const [activeMetric, setActiveMetric] = useState<MetricTab>("moisture");
@@ -262,6 +268,42 @@ export default function IoTPage() {
 
   return (
     <div className="space-y-6">
+      {/* Multi-Node Zone Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-3 p-2 rounded-2xl border border-stone-200/90 bg-stone-100/80 dark:border-stone-800 dark:bg-stone-900/60 shadow-2xs">
+        <div className="flex items-center gap-1.5">
+          <button
+            onClick={() => setSelectedZone("field")}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              selectedZone === "field"
+                ? "bg-white dark:bg-stone-800 text-agri-700 dark:text-agri-300 shadow-sm border border-stone-200 dark:border-stone-700"
+                : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100"
+            }`}
+          >
+            <span className={`h-2 w-2 rounded-full ${zone1Telemetry.isOnline ? "bg-emerald-500 animate-pulse" : "bg-stone-400"}`} />
+            <span>🌾 Zone 1: Main (Node A1)</span>
+          </button>
+
+          <button
+            onClick={() => setSelectedZone("field2")}
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+              selectedZone === "field2"
+                ? "bg-white dark:bg-stone-800 text-agri-700 dark:text-agri-300 shadow-sm border border-stone-200 dark:border-stone-700"
+                : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100"
+            }`}
+          >
+            <span className={`h-2 w-2 rounded-full ${zone2Telemetry.isOnline ? "bg-emerald-500 animate-pulse" : "bg-amber-400"}`} />
+            <span>🌽 Zone 2: Secondary (Node A2)</span>
+            {zone2Telemetry.isOnline && (
+              <Badge variant="online" className="text-[10px] py-0 px-1.5">Live</Badge>
+            )}
+          </button>
+        </div>
+
+        <div className="text-[11px] font-semibold text-stone-500 dark:text-stone-400 px-2">
+          Active Field: <span className="text-agri-600 dark:text-agri-400 font-mono font-bold">/{selectedZone}</span>
+        </div>
+      </div>
+
       {/* 1. Header with Real ESP32 Connection Badge */}
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -771,33 +813,74 @@ export default function IoTPage() {
             />
 
             <div className="space-y-3">
-              <div className="flex items-center justify-between rounded-xl border border-stone-100 bg-stone-50/70 p-3.5 dark:border-stone-800 dark:bg-stone-850">
+              {/* Node A1 (Zone 1) */}
+              <div 
+                onClick={() => setSelectedZone("field")}
+                className={`flex items-center justify-between rounded-xl border p-3.5 cursor-pointer transition-all ${
+                  selectedZone === "field"
+                    ? "border-agri-300 bg-agri-50/50 dark:border-agri-800 dark:bg-agri-950/20 shadow-2xs"
+                    : "border-stone-100 bg-stone-50/70 dark:border-stone-800 dark:bg-stone-850"
+                }`}
+              >
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-2xs dark:bg-stone-800">
-                    {telemetry.isOnline ? (
+                    {zone1Telemetry.isOnline ? (
                       <Wifi className="h-4 w-4 text-emerald-600" />
                     ) : (
                       <WifiOff className="h-4 w-4 text-stone-400" />
                     )}
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-stone-900 dark:text-stone-100">
-                      ESP32 Hub &bull; GPIO 34 + 26
+                    <h4 className="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                      <span>ESP32 Node A1 (Zone 1)</span>
+                      {selectedZone === "field" && (
+                        <span className="text-[10px] text-agri-600 dark:text-agri-400 font-normal">(Active)</span>
+                      )}
                     </h4>
                     <p className="text-[11px] text-stone-400">
-                      Soil moisture ADC1 + Relay Actuator &bull; {telemetry.lastSeenAgoText}
+                      G34 Soil Sensor + G26 Relay &bull; {zone1Telemetry.lastSeenAgoText}
                     </p>
                   </div>
                 </div>
 
-                <Badge variant={telemetry.isOnline ? "online" : "offline"}>
-                  {telemetry.isOnline ? t("status_online") : t("status_offline")}
+                <Badge variant={zone1Telemetry.isOnline ? "online" : "offline"}>
+                  {zone1Telemetry.isOnline ? t("status_online") : t("status_offline")}
                 </Badge>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-dashed border-stone-200 bg-stone-50/40 p-3 text-xs text-stone-500 dark:border-stone-800 dark:bg-stone-900/30">
-                <span>Secondary Node (Zone 2)</span>
-                <Badge variant="outline">Unconnected</Badge>
+              {/* Node A2 (Zone 2) */}
+              <div 
+                onClick={() => setSelectedZone("field2")}
+                className={`flex items-center justify-between rounded-xl border p-3.5 cursor-pointer transition-all ${
+                  selectedZone === "field2"
+                    ? "border-agri-300 bg-agri-50/50 dark:border-agri-800 dark:bg-agri-950/20 shadow-2xs"
+                    : "border-stone-100 bg-stone-50/70 dark:border-stone-800 dark:bg-stone-850"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-2xs dark:bg-stone-800">
+                    {zone2Telemetry.isOnline ? (
+                      <Wifi className="h-4 w-4 text-emerald-600" />
+                    ) : (
+                      <WifiOff className="h-4 w-4 text-stone-400" />
+                    )}
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                      <span>ESP32 Node A2 (Zone 2)</span>
+                      {selectedZone === "field2" && (
+                        <span className="text-[10px] text-agri-600 dark:text-agri-400 font-normal">(Active)</span>
+                      )}
+                    </h4>
+                    <p className="text-[11px] text-stone-400">
+                      G34 Soil Sensor + G26 Relay &bull; {zone2Telemetry.isOnline ? zone2Telemetry.lastSeenAgoText : "Secondary Node (/field2)"}
+                    </p>
+                  </div>
+                </div>
+
+                <Badge variant={zone2Telemetry.isOnline ? "online" : "outline"}>
+                  {zone2Telemetry.isOnline ? "Online" : "Ready / Waiting"}
+                </Badge>
               </div>
             </div>
           </Card>
