@@ -227,11 +227,11 @@ export default function HomePage() {
           <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-stone-950 dark:text-white max-w-4xl mx-auto leading-tight sm:leading-tight">
             {lang === "te" ? (
               <>
-                తెలంగాణ రైతులకు <span className="text-emerald-700 dark:text-emerald-400">స్మార్ట్ వ్యవసాయ</span> విప్లవం
+                <span className="text-emerald-700 dark:text-emerald-400">స్మార్ట్ ఫార్మ్ అసిస్టెంట్</span> — తెలంగాణ రైతులకు డిజిటల్ వ్యవసాయ వేదిక
               </>
             ) : (
               <>
-                Next-Gen AI & IoT Platform for <span className="text-emerald-700 dark:text-emerald-400">Sustainable Agriculture</span>
+                <span className="text-emerald-700 dark:text-emerald-400">Smart Farm Assistant</span> — AI &amp; IoT Platform for Sustainable Agriculture
               </>
             )}
           </h1>
