@@ -111,7 +111,7 @@ export const TRANSLATIONS = {
     iot_valve_b: "Field B Sprinkler Valve",
 
     // Market Hub
-    market_title: "Market & Community Hub",
+    market_title: "APMC Mandi Rates",
     market_subtitle: "Stay updated with APMC agricultural market yard prices across Telangana",
     market_btn_refresh: "Refresh Prices",
     market_last_updated: "Prices recorded",

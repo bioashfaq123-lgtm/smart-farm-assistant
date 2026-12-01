@@ -10,21 +10,15 @@ import {
   MapPin,
   ExternalLink,
   Bell,
-  Plus,
   Clock,
   Sparkles,
-  Users,
   Store,
   CheckCircle2,
   LineChart as LineChartIcon,
   X,
   SlidersHorizontal,
-  ThumbsUp,
-  MessageCircle,
   Share2,
   PhoneCall,
-  ShieldCheck,
-  Send,
   Building2,
   Truck,
   Award,
@@ -53,15 +47,13 @@ import {
   VARIETIES_CATALOG,
   SAMPLE_MANDI_PRICES,
   SAMPLE_MANDI_PRICE_TRENDS,
-  SAMPLE_COMMUNITY_POSTS,
 } from "@/lib/data/sampleData";
-import { MandiPriceItem, CommunityPost } from "@/lib/types";
+import { MandiPriceItem } from "@/lib/types";
 import { generateWhatsAppUrl, copyToClipboard } from "@/lib/utils/kisanShare";
 
 export default function MarketPage() {
   const { lang, t } = useLanguage();
   const { profile } = useFarmerProfile();
-  const [activeMainTab, setActiveMainTab] = useState<"market" | "community">("market");
   const [selectedCropFilter, setSelectedCropFilter] = useState<string>("all");
   const [selectedVarietyFilter, setSelectedVarietyFilter] = useState<string>("all");
   const [selectedMarketFilter, setSelectedMarketFilter] = useState<string>("all");
@@ -130,13 +122,6 @@ export default function MarketPage() {
   useEffect(() => {
     fetchMandiData();
   }, []);
-
-  // Community Hub State
-  const [communityPosts, setCommunityPosts] = useState<CommunityPost[]>(SAMPLE_COMMUNITY_POSTS);
-  const [communityFilter, setCommunityFilter] = useState<string>("all");
-  const [showAskModal, setShowAskModal] = useState(false);
-  const [newQuestionText, setNewQuestionText] = useState("");
-  const [newQuestionCategory, setNewQuestionCategory] = useState<"pest" | "market" | "seeds" | "schemes" | "machinery">("seeds");
 
   // Reset variety when crop changes & fetch crop-specific mandi feed
   const handleSelectCrop = (cropKey: string) => {
@@ -223,16 +208,8 @@ export default function MarketPage() {
     };
   }, [filteredPrices]);
 
-  const filteredCommunity = communityPosts.filter((post) => {
-    if (communityFilter === "all") return true;
-    return post.category === communityFilter;
-  });
-
   const handleRefresh = () => {
-    setIsRefreshing(true);
-    setTimeout(() => {
-      setIsRefreshing(false);
-    }, 600);
+    fetchMandiData();
   };
 
   const handleClearAllFilters = () => {
@@ -247,47 +224,6 @@ export default function MarketPage() {
     selectedVarietyFilter !== "all" ||
     selectedMarketFilter !== "all" ||
     searchQuery.trim() !== "";
-
-  const handleUpvote = (postId: string) => {
-    setCommunityPosts((prev) =>
-      prev.map((p) => {
-        if (p.id === postId) {
-          const hasVoted = p.hasUserUpvoted;
-          return {
-            ...p,
-            upvotes: hasVoted ? p.upvotes - 1 : p.upvotes + 1,
-            hasUserUpvoted: !hasVoted,
-          };
-        }
-        return p;
-      })
-    );
-  };
-
-  const handlePostQuestion = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newQuestionText.trim()) return;
-
-    const newPost: CommunityPost = {
-      id: `post-${Date.now()}`,
-      authorName: profile.name,
-      authorVillage: profile.village,
-      authorDistrict: profile.district,
-      authorCrop: profile.primaryCrop,
-      timeAgoEn: "Just now",
-      timeAgoTe: "ఇప్పుడే",
-      category: newQuestionCategory,
-      questionEn: newQuestionText,
-      questionTe: newQuestionText,
-      upvotes: 1,
-      hasUserUpvoted: true,
-      repliesCount: 0,
-    };
-
-    setCommunityPosts([newPost, ...communityPosts]);
-    setNewQuestionText("");
-    setShowAskModal(false);
-  };
 
   const activeCalcRow = filteredPrices[0] || mandiPrices[0];
   const activeRate = activeCalcRow?.totalFarmerRate || (activeCalcRow?.modalPrice + (activeCalcRow?.govtBonus || 0)) || 2820;
@@ -335,32 +271,6 @@ ${activeBonus > 0 ? `🏛️ తెలంగాణ బోనస్ (DBT): +₹${
         </div>
 
         <div className="flex items-center gap-2">
-          {/* Main Segmented Toggle: Market vs Community */}
-          <div className="flex items-center rounded-xl border border-stone-200 bg-stone-100 p-1 dark:border-stone-800 dark:bg-stone-900">
-            <button
-              onClick={() => setActiveMainTab("market")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeMainTab === "market"
-                  ? "bg-white text-agri-800 shadow-2xs dark:bg-stone-800 dark:text-agri-300"
-                  : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200"
-              }`}
-            >
-              <Store className="h-3.5 w-3.5" />
-              <span>{lang === "te" ? "మార్కెట్ ధరలు" : "APMC Mandi Rates"}</span>
-            </button>
-            <button
-              onClick={() => setActiveMainTab("community")}
-              className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
-                activeMainTab === "community"
-                  ? "bg-white text-agri-800 shadow-2xs dark:bg-stone-800 dark:text-agri-300"
-                  : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-200"
-              }`}
-            >
-              <Users className="h-3.5 w-3.5 text-amber-500" />
-              <span>{lang === "te" ? "రైతు సంఘం" : "Community Hub"}</span>
-            </button>
-          </div>
-
           <button
             onClick={handleRefresh}
             className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-700 shadow-2xs hover:bg-stone-50 active:scale-95 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
@@ -372,9 +282,8 @@ ${activeBonus > 0 ? `🏛️ తెలంగాణ బోనస్ (DBT): +₹${
         </div>
       </div>
 
-      {activeMainTab === "market" ? (
-        /* ================= TAB 1: SIMPLE FARMER-FIRST MANDI HUB ================= */
-        <div className="space-y-6">
+      {/* ================= SIMPLE FARMER-FIRST MANDI HUB ================= */}
+      <div className="space-y-6">
           {/* STEP 1: SELECT CROP (BIG, SIMPLE, ONE-TOUCH BUTTONS) */}
           <div className="rounded-3xl border border-stone-200 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
@@ -898,228 +807,6 @@ ${activeBonus > 0 ? `🏛️ తెలంగాణ బోనస్ (DBT): +₹${
             </div>
           </div>
         </div>
-      ) : (
-        /* ================= TAB 2: FULL REAL RYTHU COMMUNITY HUB ================= */
-        <div className="space-y-6">
-          <Card>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-4 dark:border-stone-800">
-              <div>
-                <h2 className="text-lg font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
-                  <Users className="h-5 w-5 text-agri-700" />
-                  <span>{t("community_tab_title")}</span>
-                </h2>
-                <p className="text-xs text-stone-500 mt-0.5">
-                  {t("community_subtitle")}
-                </p>
-              </div>
-
-              <button
-                onClick={() => setShowAskModal(true)}
-                className="inline-flex items-center gap-2 rounded-xl bg-agri-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs hover:bg-agri-800 transition active:scale-95"
-              >
-                <Plus className="h-4 w-4" />
-                <span>{t("community_ask_btn")}</span>
-              </button>
-            </div>
-
-            {/* Filter Pills for Community Topics */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {[
-                { key: "all", labelEn: "All Discussions", labelTe: "అన్ని రకాల చర్చలు" },
-                { key: "seeds", labelEn: "Seeds & Varieties", labelTe: "విత్తనాలు & రకాలు" },
-                { key: "market", labelEn: "Mandi & Moisture", labelTe: "మార్కెట్ & తేమ నిబంధనలు" },
-                { key: "machinery", labelEn: "Machinery & Rental", labelTe: "యంత్రాలు & అద్దె" },
-                { key: "pest", labelEn: "Pest Outbreaks", labelTe: "తెగుళ్ల సమస్యలు" },
-              ].map((f) => (
-                <button
-                  key={f.key}
-                  onClick={() => setCommunityFilter(f.key)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                    communityFilter === f.key
-                      ? "bg-stone-800 text-white dark:bg-stone-100 dark:text-stone-900"
-                      : "border border-stone-200 bg-stone-50 text-stone-600 hover:bg-stone-100 dark:border-stone-800 dark:bg-stone-850 dark:text-stone-300"
-                  }`}
-                >
-                  {lang === "te" ? f.labelTe : f.labelEn}
-                </button>
-              ))}
-            </div>
-
-            {/* Discussion Posts Feed */}
-            <div className="mt-5 space-y-4">
-              {filteredCommunity.map((post) => (
-                <div
-                  key={post.id}
-                  className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-xs dark:border-stone-800 dark:bg-stone-900 space-y-3"
-                >
-                  {/* Farmer Author Row */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-agri-100 text-agri-800 dark:bg-agri-950 dark:text-agri-300 text-xs font-bold">
-                        {post.authorName.slice(0, 2).toUpperCase()}
-                      </div>
-                      <div>
-                        <h4 className="text-xs sm:text-sm font-bold text-stone-900 dark:text-stone-100">
-                          {post.authorName}
-                        </h4>
-                        <p className="text-[11px] text-stone-500">
-                          {post.authorVillage}, {post.authorDistrict} • Crop: <b>{post.authorCrop}</b>
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="text-[11px] text-stone-400">
-                      {lang === "te" ? post.timeAgoTe : post.timeAgoEn}
-                    </span>
-                  </div>
-
-                  {/* Question Content */}
-                  <p className="text-xs sm:text-sm font-semibold text-stone-900 dark:text-stone-100 leading-relaxed">
-                    {lang === "te" ? post.questionTe : post.questionEn}
-                  </p>
-
-                  {/* Verified Official Answer Block */}
-                  {post.officialAnswer ? (
-                    <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 dark:border-emerald-900/50 dark:bg-emerald-950/20 space-y-2">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <div className="flex items-center gap-1.5">
-                          <ShieldCheck className="h-4 w-4 text-emerald-600" />
-                          <span className="text-xs font-bold text-emerald-950 dark:text-emerald-100">
-                            {post.officialAnswer.expertName}
-                          </span>
-                          <span className="text-[11px] text-emerald-800 dark:text-emerald-300">
-                            ({lang === "te" ? post.officialAnswer.designationTe : post.officialAnswer.designationEn})
-                          </span>
-                        </div>
-                        <span className="rounded-md bg-emerald-200/60 px-2 py-0.5 text-[9px] font-bold text-emerald-900 dark:bg-emerald-900 dark:text-emerald-200">
-                          {t("community_verified_badge")}
-                        </span>
-                      </div>
-
-                      <p className="text-xs text-stone-700 dark:text-stone-200 leading-relaxed">
-                        {lang === "te" ? post.officialAnswer.answerTe : post.officialAnswer.answerEn}
-                      </p>
-
-                      <p className="text-[10px] text-emerald-700/80 dark:text-emerald-400 font-medium pt-1">
-                        Institution: {post.officialAnswer.institution} • Verified {post.officialAnswer.answeredAt}
-                      </p>
-                    </div>
-                  ) : (
-                    <div className="rounded-xl bg-stone-50 p-3 text-xs text-stone-500 italic dark:bg-stone-850">
-                      Waiting for local Mandal Agricultural Officer (MAO) verification.
-                    </div>
-                  )}
-
-                  {/* Interactive Upvote & WhatsApp Action Buttons */}
-                  <div className="flex items-center justify-between pt-1 border-t border-stone-100 dark:border-stone-800 text-xs">
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => handleUpvote(post.id)}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-semibold transition ${
-                          post.hasUserUpvoted
-                            ? "bg-agri-100 text-agri-800 dark:bg-agri-950 dark:text-agri-300"
-                            : "text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800"
-                        }`}
-                      >
-                        <ThumbsUp className="h-3.5 w-3.5" />
-                        <span>{t("community_helpful")} ({post.upvotes})</span>
-                      </button>
-
-                      <span className="inline-flex items-center gap-1 text-stone-500">
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        <span>{post.repliesCount} {t("community_replies")}</span>
-                      </span>
-                    </div>
-
-                    {post.officialAnswer && (
-                      <a
-                        href={generateWhatsAppUrl(
-                          `🌾 *తెలంగాణ రైతు సమాచారం (Rythu Community)* 🌾\nరైతు: ${post.authorName} (${post.authorDistrict})\nప్రశ్న: ${post.questionTe}\n\n✅ *అధికారిక సమాధానం (${post.officialAnswer.expertName}):*\n${post.officialAnswer.answerTe}\n\n- Smart Farm Assistant Portal`
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-emerald-700 hover:underline font-semibold dark:text-emerald-400"
-                      >
-                        <Share2 className="h-3.5 w-3.5" />
-                        <span>Share on WhatsApp</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Card>
-
-          {/* Ask Question Interactive Modal */}
-          {showAskModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/60 p-4 backdrop-blur-xs">
-              <div className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-2xl dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
-                <div className="flex items-center justify-between border-b border-stone-100 pb-3 dark:border-stone-800">
-                  <h3 className="text-base font-bold text-stone-900 dark:text-stone-50">
-                    {t("community_modal_title")}
-                  </h3>
-                  <button
-                    onClick={() => setShowAskModal(false)}
-                    className="rounded-xl p-1.5 text-stone-400 hover:bg-stone-100 hover:text-stone-700 dark:hover:bg-stone-800 dark:hover:text-stone-200"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <form onSubmit={handlePostQuestion} className="mt-4 space-y-4">
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
-                      Topic Category
-                    </label>
-                    <select
-                      value={newQuestionCategory}
-                      onChange={(e) => setNewQuestionCategory(e.target.value as any)}
-                      className="w-full rounded-xl border border-stone-200 bg-stone-50 p-2.5 text-xs text-stone-900 dark:border-stone-800 dark:bg-stone-850 dark:text-stone-100"
-                    >
-                      <option value="seeds">Seeds, Varieties & Sowing</option>
-                      <option value="market">Mandi Yard Rates & Moisture Deductions</option>
-                      <option value="machinery">Tractor & Harvester Custom Hiring</option>
-                      <option value="schemes">Rythu Bharosa / Subsidies</option>
-                      <option value="pest">Pest Outbreaks & Spraying</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">
-                      Your Question (English or Telugu)
-                    </label>
-                    <textarea
-                      rows={4}
-                      value={newQuestionText}
-                      onChange={(e) => setNewQuestionText(e.target.value)}
-                      placeholder="Type your question in Telugu or English (e.g. జగిత్యాలలో తెలంగాణ సోనా విత్తనాలు ఎక్కడ లభిస్తాయి?)..."
-                      className="w-full rounded-xl border border-stone-200 p-3 text-xs text-stone-900 placeholder-stone-400 focus:border-agri-600 focus:outline-hidden dark:border-stone-800 dark:bg-stone-950 dark:text-stone-100"
-                    />
-                  </div>
-
-                  <div className="flex justify-end gap-2 pt-2 border-t border-stone-100 dark:border-stone-800">
-                    <button
-                      type="button"
-                      onClick={() => setShowAskModal(false)}
-                      className="rounded-xl px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 dark:text-stone-300"
-                    >
-                      Cancel
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={!newQuestionText.trim()}
-                      className="inline-flex items-center gap-1.5 rounded-xl bg-agri-700 px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-agri-800 disabled:opacity-50"
-                    >
-                      <Send className="h-3.5 w-3.5" />
-                      <span>Post Question</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
